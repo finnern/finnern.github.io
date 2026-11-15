@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sea Shanties + Irish Songs</title>
+<style>
+/* Schriften selbst gehostet (DSGVO), Alegreya & Alegreya Sans, SIL OFL 1.1, siehe friedenslieder/fonts/OFL.txt; Akkorde: Atkinson Hyperlegible (Braille Institute), SIL OFL 1.1, siehe friedenslieder/fonts/OFL-Atkinson-Hyperlegible.txt */
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 400; font-display: swap; src: url("../friedenslieder/fonts/alegreya-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 600; font-display: swap; src: url("../friedenslieder/fonts/alegreya-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 800; font-display: swap; src: url("../friedenslieder/fonts/alegreya-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-style: italic; font-weight: 400; font-display: swap; src: url("../friedenslieder/fonts/alegreya-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../friedenslieder/fonts/alegreya-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../friedenslieder/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("../friedenslieder/fonts/alegreya-sans-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../friedenslieder/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+/* Layout: eine ruhige Lesespalte fürs Handy in der Hand; oben eine Leiste mit Akkorde/Schriftgröße/Display */
+:root {
+  --bg: #EDF0EA; --surface: #FAFBF8; --ink: #17202A; --muted: #56616A; --line: #D3D9D0;
+  --accent: #46652A; --accent-soft: #E1E8D6; --carried: #86986E;
+  --gema: #96460F; --gema-soft: #F4E3D4; --own: #2C5677; --own-soft: #DCE7F0;
+  --f-lyric: "Alegreya", Georgia, "Times New Roman", serif;
+  --f-chord: "Atkinson Hyperlegible", var(--f-ui);
+  --f-ui: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lyric-size: 1.15rem; --crow: 0em;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F151B; --surface: #161E26; --ink: #E5EAE2; --muted: #9AA6AE; --line: #29333D;
+  --accent: #AECB86; --accent-soft: #212C1A; --carried: #7C8F66;
+  --gema: #E9A46C; --gema-soft: #372515; --own: #9DC4E2; --own-soft: #182A38; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F151B; --surface: #161E26; --ink: #E5EAE2; --muted: #9AA6AE; --line: #29333D;
+  --accent: #AECB86; --accent-soft: #212C1A; --carried: #7C8F66;
+  --gema: #E9A46C; --gema-soft: #372515; --own: #9DC4E2; --own-soft: #182A38; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 16px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 40rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px }
+
+/* Kopf */
+.top { padding-block: 1.6rem 1.2rem; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: .5rem }
+.top > * { grid-column: 1 }
+.eyebrow { font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent) }
+h1 { font-family: var(--f-lyric); font-weight: 800; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1; margin: 0; text-wrap: balance }
+.when { margin: 0; color: var(--muted); font-weight: 500 }
+.motto { margin: .4rem 0 0; font-family: var(--f-lyric); font-style: italic; font-size: 1.15rem }
+
+/* So singen wir */
+.how { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; display: grid; gap: .6rem; margin-block: .4rem 1.2rem }
+.how h2 { margin: 0; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem }
+.steps li { display: grid; gap: .1rem; padding: .5rem .6rem; border-radius: 8px; background: var(--accent-soft) }
+.steps b { font-family: var(--f-lyric); font-size: 1.15rem }
+.steps span { font-size: .85rem; color: var(--muted); line-height: 1.3 }
+.steps i { font-style: normal; font-weight: 800; color: var(--accent); font-size: .8rem }
+
+/* Leiste */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar .wrap { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding-block: .5rem }
+.bar a.home { font-weight: 800; text-decoration: none; margin-right: auto; font-size: .95rem }
+.btn { font: inherit; font-weight: 700; font-size: .9rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: .35rem .75rem; cursor: pointer; min-height: 2.2rem }
+.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface) }
+.btn.sm { padding-inline: .6rem }
+
+/* Ablauf */
+.toc h2, .more h2 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 .5rem }
+.toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+.toc li { border-bottom: 1px solid var(--line) }
+.toc a, .toc .slot { display: flex; gap: .7rem; align-items: baseline; padding: .55rem 0; text-decoration: none }
+.toc .tn { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent); min-width: 1.4rem; text-align: right }
+.toc .tt { font-family: var(--f-lyric); font-size: 1.12rem; font-weight: 600; min-width: 0 }
+.toc .slot .tt { font-family: var(--f-ui); font-style: italic; font-weight: 500; color: var(--muted); font-size: .95rem }
+.toc .tnote { margin-left: auto; font-size: .8rem; color: var(--muted); white-space: nowrap }
+
+/* Lieder */
+.song { padding-block: 1.6rem .6rem; border-top: 2px solid var(--ink); margin-top: 1.6rem; scroll-margin-top: 4rem; display: grid; gap: .9rem }
+.sh { display: flex; gap: .8rem; align-items: flex-start }
+.nr { font-family: var(--f-lyric); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--accent); min-width: 1.6rem }
+.sht { display: grid; gap: .3rem; min-width: 0 }
+.sh h3 { font-family: var(--f-lyric); font-weight: 800; font-size: 1.6rem; line-height: 1.1; margin: 0; text-wrap: balance }
+.credit { margin: 0; color: var(--muted); font-size: .9rem }
+.tags { display: flex; flex-wrap: wrap; gap: .3rem }
+.tag { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted) }
+.tag.free { background: var(--accent-soft); color: var(--accent); border-color: transparent }
+.tag.own { background: var(--own-soft); color: var(--own); border-color: transparent }
+.tag.gema { background: var(--gema-soft); color: var(--gema); border-color: transparent }
+.tag.new { border-color: var(--accent); color: var(--accent) }
+
+.ein { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
+.einl { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem }
+.ein ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .2rem }
+.ein li { padding-left: 1rem; position: relative; font-size: .95rem; line-height: 1.35 }
+.ein li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-weight: 800 }
+.nolyr { margin: 0; font-style: italic; color: var(--muted) }
+.rufe { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
+.rufe ol { margin: 0; padding-left: 1.6rem; display: grid; gap: .25rem }
+.rufe li { font-size: .95rem; line-height: 1.35 }
+.rufe li::marker { color: var(--accent); font-weight: 800 }
+.rufe .rt { font-weight: 700 }
+.rufe .rr { color: var(--muted); font-size: .85em; margin-left: .45rem }
+.bild { margin: 0 }
+.bild img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line) }
+.hint { margin: 0; font-size: .82rem; color: var(--muted) }
+
+/* Liedtext mit Akkorden */
+.lyr { font-family: var(--f-lyric); font-size: var(--lyric-size); line-height: 1.32; display: grid; gap: 1.05em }
+.grp { font-family: var(--f-ui); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: .4em 0 -.4em; border-top: 1px dashed var(--line); padding-top: .8em }
+.st { position: relative; display: grid; gap: .05em }
+.st.has-n { padding-left: 1.7em }
+.vn { position: absolute; left: 0; top: var(--crow); font-family: var(--f-ui); font-weight: 800; color: var(--muted); font-size: .85em }
+.lab { font-family: var(--f-ui); font-size: .72em; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent) }
+.cue { font-family: var(--f-ui); font-style: italic; color: var(--muted); font-size: .85em }
+.cue::before { content: "↻ " }
+.l { min-width: 0; overflow-wrap: anywhere }
+.c { display: none; position: relative; top: -.4em; font-family: var(--f-chord); font-weight: 700; font-size: .8em; line-height: 1; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: .12em .3em; margin-right: .06em; white-space: nowrap }
+.c.tl { color: var(--carried); font-weight: 700; background: transparent; box-shadow: inset 0 0 0 1px var(--line) }
+body.show-chords .c { display: inline }
+body.show-chords .lyr { line-height: 1.5 }
+.crow { gap: .4em; display: none }
+body.show-chords .crow { display: flex }
+.chip { font-family: var(--f-chord); font-weight: 700; color: var(--accent); font-size: .9em }
+.chip.tl { color: var(--carried) }
+
+.chords-only { display: none }
+body.show-chords .chords-only { display: revert }
+body.show-chords .tag.chords-only { display: inline-block }
+.progs { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
+body.show-chords .progs { display: grid; gap: .45rem }
+.plabel { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.progs .st { gap: .45rem }
+.prog { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: .6rem; align-items: baseline }
+.plab { font-size: .85rem; color: var(--muted) }
+.prog .crow { display: flex; flex-wrap: wrap; gap: .25rem .55rem }
+.prog .chip { font-size: 1rem }
+
+/* Fuß */
+.more ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem }
+.more li span { font-family: var(--f-lyric); font-weight: 600; font-size: 1.05rem }
+.more li em { color: var(--muted); font-size: .9rem }
+.about { margin-block: 2rem 2.5rem; padding-top: 1.2rem; border-top: 2px solid var(--ink); display: grid; gap: .7rem; color: var(--muted); font-size: .95rem }
+.about p { margin: 0 }
+.about strong { color: var(--ink) }
+
+@media (max-width: 380px) { .steps { grid-template-columns: minmax(0, 1fr) } .prog { grid-template-columns: minmax(0, 1fr); gap: .1rem } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+.qr { grid-column: 2; grid-row: 1 / span 3; align-self: start; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; line-height: 0 }
+.qr img { width: 80px; height: 80px; display: block }
+.qr[aria-pressed="true"] { position: fixed; inset: 0; z-index: 50; margin: auto; width: min(85vw, 360px); height: min(85vw, 360px); padding: 12px; cursor: zoom-out; box-shadow: 0 0 0 100vmax rgba(0,0,0,.6) }
+.qr[aria-pressed="true"] img { width: 100%; height: 100% }
+.ext { margin: 0; font-weight: 700 }
+.ext a { color: var(--accent) }
+/* Automatisch scrollen: schwebende Steuerung unten rechts, mit dem Daumen erreichbar */
+.scroller { position: fixed; z-index: 6; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); display: flex; gap: .3rem; padding: .3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.15) }
+.scroller .sp { display: none }
+.scroller.on .sp { display: inline-flex; align-items: center; justify-content: center }
+.scroller #sPlay { font-variant-numeric: tabular-nums }
+body { padding-bottom: 4.5rem }
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Werkzeuge">
+  <div class="wrap">
+    <a class="home" href="#ablauf">Lieder</a>
+    <button class="btn" id="tChords" type="button" aria-pressed="false">Akkorde</button>
+    <button class="btn sm" id="tSmaller" type="button" aria-label="Schrift kleiner">A−</button>
+    <button class="btn sm" id="tBigger" type="button" aria-label="Schrift größer">A+</button>
+    <button class="btn" id="tWake" type="button" aria-pressed="false">Display an</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="top">
+    <div class="eyebrow">Liederbuch</div>
+    <h1>Sea Shanties + Irish Songs</h1>
+    <button class="qr" id="tQr" type="button" aria-pressed="false" aria-label="QR-Code zum Liederbuch, antippen zum Vergrößern" title="Antippen zum Vergrößern"><img src="qr-shanties.png" width="80" height="80" alt="QR-Code zu finnern.com/shanties"></button>
+    <p class="when">Zum Mitsingen im Rocklore Irish Pub</p>
+  </header>
+
+  <section class="toc" id="ablauf" aria-labelledby="toch">
+    <h2 id="toch">Lieder</h2>
+    <ol>
+<li><a href="#drunken-sailor"><span class="tn">1</span><span class="tt">What Shall We Do with the Drunken Sailor</span></a></li>
+<li><a href="#leaving-of-liverpool"><span class="tn">2</span><span class="tt">The Leaving of Liverpool</span></a></li>
+<li><a href="#muirshin-durkin"><span class="tn">3</span><span class="tt">Muirshin Durkin</span></a></li>
+<li><a href="#wild-rover"><span class="tn">4</span><span class="tt">The Wild Rover</span></a></li>
+<li><a href="#molly-malone"><span class="tn">5</span><span class="tt">Molly Malone</span></a></li>
+<li><a href="#wellerman"><span class="tn">6</span><span class="tt">Wellerman</span></a></li>
+<li><a href="#im-a-man-you-dont-meet-every-day"><span class="tn">7</span><span class="tt">I&#x27;m a Man You Don&#x27;t Meet Every Day</span></a></li>
+<li><a href="#whiskey-in-the-jar"><span class="tn">8</span><span class="tt">Whiskey in the Jar</span></a></li>
+<li><a href="#auld-lang-syne"><span class="tn">9</span><span class="tt">Auld Lang Syne</span></a></li>
+    </ol>
+  </section>
+
+<section class="song" id="drunken-sailor">
+  <header class="sh"><span class="nr">1</span><div class="sht"><h3>What Shall We Do with the Drunken Sailor</h3>
+  <p class="credit">Traditional (Shanty)</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart Em</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">Em</b>What shall we do with the drunken sailor?</div><div class="l"><b class="c">D</b>What shall we do with the drunken sailor?</div><div class="l"><b class="c">Em</b>What shall we do with the drunken sailor?</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l"><b class="c">D</b>Ear-ly in the <b class="c">Em</b>morning</div><div class="l"><b class="c">Em</b>Hooray, and up she rises</div><div class="l"><b class="c">D</b>Hooray, and up she rises</div><div class="l"><b class="c">Em</b>Hooray, and up she rises</div><div class="l"><b class="c">D</b>Ear-ly in the <b class="c">Em</b>morning</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l">Put him in the long boat &#x27;til he&#x27;s sober</div></div>
+<div class="st has-n"><span class="vn">3</span><div class="l">Pull out the plug and wet him all over</div></div>
+<div class="st has-n"><span class="vn">4</span><div class="l">Put him in the bilge and make him drink it</div></div>
+<div class="st has-n"><span class="vn">5</span><div class="l">Put him in a leaky boat and make him bale her</div></div>
+<div class="st has-n"><span class="vn">6</span><div class="l">Tie him to the scuppers with the hose pipe on him</div></div>
+<div class="st has-n"><span class="vn">7</span><div class="l">Shave his belly with a rusty razor</div></div>
+<div class="st has-n"><span class="vn">8</span><div class="l">Tie him to the topmast while she&#x27;s yardarm under</div></div>
+<div class="st has-n"><span class="vn">9</span><div class="l">Heave him by the leg in a runnin&#x27; bowline</div></div>
+<div class="st has-n"><span class="vn">10</span><div class="l">Keel haul him &#x27;til he&#x27;s sober</div></div>
+<div class="st has-n"><span class="vn">11</span><div class="l">That&#x27;s what we do with the drunken sailor!</div></div></div>
+</section>
+<section class="song" id="leaving-of-liverpool">
+  <header class="sh"><span class="nr">2</span><div class="sht"><h3>The Leaving of Liverpool</h3>
+  <p class="credit">Traditional (Shanty), bekannt durch The Pogues</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart C</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">C</b>Fare thee well to you, my <b class="c">F</b>own true <b class="c">C</b>love,</div><div class="l">there were many fare thee <b class="c">G</b>wells.</div><div class="l">I am <b class="c">C</b>bound for Cali<b class="c">F</b>forni<b class="c">C</b>a,</div><div class="l">a place that I <b class="c">G</b>know quite <b class="c">C</b>well.</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l">So <b class="c">G</b>fare the well, my <b class="c">F</b>own true <b class="c">C</b>love,</div><div class="l">when I return united we will <b class="c">G</b>be. Oh we will be.</div><div class="l">It&#x27;s not the <b class="c">C</b>leaving of Liverpool <b class="c">F</b>that grieves <b class="c">C</b>me,</div><div class="l">but my darling when I <b class="c">G</b>think of <b class="c">C</b>thee.</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l"><b class="c">C</b>I am bound on a yankee <b class="c">F</b>clipper <b class="c">C</b>ship,</div><div class="l">Davy Crockett is her <b class="c">G</b>name.</div><div class="l">And her<b class="c">C</b>captain&#x27;s name it is <b class="c">F</b>Burgess<b class="c">C</b>,</div><div class="l">and they say that she&#x27;s a <b class="c">G</b>floating <b class="c">C</b>Hell.</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">3</span><div class="l"><b class="c">C</b>I sailed with Burgess <b class="c">F</b>once <b class="c">C</b>before,</div><div class="l">and I think I know him <b class="c">G</b>well,</div><div class="l"><b class="c">C</b>If a man&#x27;s a sailor he will <b class="c">F</b>get <b class="c">C</b>along,</div><div class="l">if he&#x27;s not then he&#x27;s <b class="c">G</b>sure in <b class="c">C</b>Hell.</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">4</span><div class="l"><b class="c">C</b>The ship is in <b class="c">F</b>the harbor, <b class="c">C</b>love,</div><div class="l">and you know I can&#x27;t <b class="c">G</b>remain,</div><div class="l">I <b class="c">C</b>know it will be a <b class="c">F</b>long long <b class="c">C</b>time</div><div class="l">before I <b class="c">G</b>see you <b class="c">C</b>again.</div></div>
+<div class="st"><div class="cue">Refrain 2×</div></div></div>
+</section>
+<section class="song" id="muirshin-durkin">
+  <header class="sh"><span class="nr">3</span><div class="sht"><h3>Muirshin Durkin</h3>
+  <p class="credit">Traditional (Irland), bekannt durch The Pogues</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart C</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">In <b class="c">C</b>the days when I was <b class="c">G</b>courtin&#x27;,</div><div class="l">I was seldom done <b class="c">C</b>resortin&#x27;</div><div class="l">In the ale house and the <b class="c">G</b>playhouse,</div><div class="l">And many&#x27;s the house <b class="c">C</b>between</div><div class="l">I told me brother <b class="c">G</b>Seamus,</div><div class="l">I&#x27;ll go off and get right <b class="c">C</b>famous,</div><div class="l">And when I come <b class="c">G</b>back home again,</div><div class="l">I&#x27;ll have seen the whole <b class="c">C</b>wide world</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l">And <b class="c">C</b>it&#x27;s goodbye, Muirshin <b class="c">G</b>Durkin,</div><div class="l">I&#x27;m sick and tired of <b class="c">C</b>workin&#x27;</div><div class="l">I&#x27;ll no more dig the <b class="c">G</b>praties,</div><div class="l">I&#x27;ll no longer be a <b class="c">C</b>fool</div><div class="l">As sure as me name is <b class="c">G</b>Carney,</div><div class="l">I&#x27;ll go off to <b class="c">C</b>California</div><div class="l">And instead of digging <b class="c">G</b>praties,</div><div class="l">I&#x27;ll be digging lumps of <b class="c">C</b>gold</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l">Fare<b class="c">C</b>well to all the <b class="c">G</b>girls at home,</div><div class="l">I&#x27;m bound away across the <b class="c">C</b>foam</div><div class="l">Off to seek me <b class="c">G</b>fortune</div><div class="l">In far Ameri<b class="c">C</b>kay</div><div class="l">There&#x27;s silver there <b class="c">G</b>a-plenty,</div><div class="l">For the poor and for the <b class="c">C</b>gentry</div><div class="l">And when I come back <b class="c">G</b>home again,</div><div class="l">I never more will <b class="c">C</b>say,</div></div>
+<div class="st"><div class="cue">Refrain 2×</div></div></div>
+</section>
+<section class="song" id="wild-rover">
+  <header class="sh"><span class="nr">4</span><div class="sht"><h3>The Wild Rover</h3>
+  <p class="credit">Traditional (Irland), bekannt durch The Dubliners</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart G</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">I&#x27;ve <b class="c">G</b>been a wild rover for many a <b class="c">C</b>year</div><div class="l">I <b class="c">G</b>spent <b class="c">C</b>all me money on <b class="c">D7</b>whiskey and <b class="c">G</b>beer</div><div class="l">But <b class="c">G</b>now I&#x27;m returning with gold in great <b class="c">C</b>store</div><div class="l"><b class="c">G</b>And I never <b class="c">C</b>will play the wild <b class="c">D7</b>rover no <b class="c">G</b>more</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l">And it&#x27;s <b class="c">D7</b>no nay never, <b class="c">G</b>no nay never no <b class="c">C</b>more</div><div class="l">Will I <b class="c">G</b>play the wild <b class="c">C</b>rover, no <b class="c">D7</b>never, no <b class="c">G</b>more</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l">I <b class="c">G</b>went in to an alehouse I used to <b class="c">C</b>frequent</div><div class="l">And <b class="c">G</b>I told the <b class="c">C</b>landlady me <b class="c">D7</b>money was <b class="c">G</b>spent</div><div class="l">I <b class="c">G</b>asked her for credit, she answered me <b class="c">C</b>&quot;Nay!&quot;</div><div class="l">&quot;Such <b class="c">G</b>custom as <b class="c">C</b>yours I could <b class="c">D7</b>have any <b class="c">G</b>day!&quot;</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">3</span><div class="l">I <b class="c">G</b>took out of me pocket ten sovereigns <b class="c">C</b>bright</div><div class="l">And the <b class="c">G</b>landlady&#x27;s <b class="c">C</b>eyes opened <b class="c">D7</b>wide with <b class="c">G</b>delight</div><div class="l"><b class="c">G</b>She said: &quot;I have whiskeys and wines on the <b class="c">C</b>best!</div><div class="l">And the <b class="c">G</b>words that I <b class="c">C</b>told you were <b class="c">D7</b>only in <b class="c">G</b>jest!&quot;</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">4</span><div class="l">I&#x27;ll go <b class="c">G</b>home to my parents, confess what I&#x27;ve <b class="c">C</b>done</div><div class="l"><b class="c">G</b>And ask them to <b class="c">C</b>pardon their <b class="c">D7</b>prodigal <b class="c">G</b>son</div><div class="l"><b class="c">G</b>And when they&#x27;ve caressed me as of times <b class="c">C</b>before</div><div class="l">I <b class="c">G</b>never will <b class="c">C</b>play the <b class="c">D7</b>wild rover no <b class="c">G</b>more.</div></div>
+<div class="st"><div class="cue">Refrain</div></div></div>
+</section>
+<section class="song" id="molly-malone">
+  <header class="sh"><span class="nr">5</span><div class="sht"><h3>Molly Malone</h3>
+  <p class="credit">Traditional (Dublin)</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart C</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">In <b class="c">C</b>Dublin&#x27;s fair <b class="c">Am</b>city,</div><div class="l">Where the <b class="c">Dm</b>girls are so pr<b class="c">G7</b>etty,</div><div class="l">I <b class="c">C</b>first set my <b class="c">Am</b>eyes on sweet <b class="c">Dm</b>Molly Mal<b class="c">G7</b>one,</div><div class="l">As she <b class="c">C</b>wheeled her wheel<b class="c">Am</b>barrow,</div><div class="l">Through <b class="c">Dm</b>streets broad and <b class="c">G7</b>narrow,</div><div class="l">Crying <b class="c">C</b>cockles and <b class="c">Am</b>mussels, a<b class="c">Dm</b>live, <b class="c">G7</b>alive-<b class="c">C</b>O!</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l">Al<b class="c">C</b>ive, alive-<b class="c">Am</b>O al<b class="c">Dm</b>ive alive-<b class="c">G7</b>O</div><div class="l">Crying <b class="c">C</b>cockles and <b class="c">Am</b>mussels, <b class="c">Dm</b>alive, <b class="c">G7</b>alive <b class="c">C</b>O!</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l"><b class="c">C</b>She was a fish<b class="c">Am</b>monger,</div><div class="l">But <b class="c">Dm</b>sure t&#x27;was no <b class="c">G7</b>wonder,</div><div class="l">For <b class="c">C</b>so were her <b class="c">Am</b>father and <b class="c">Dm</b>mother be<b class="c">G7</b>fore.</div><div class="l">And they <b class="c">C</b>both wheeled their <b class="c">Am</b>barrow,</div><div class="l">Through the <b class="c">Dm</b>streets wide and <b class="c">G7</b>narrow,</div><div class="l">Crying <b class="c">C</b>&#x27;Cockles an <b class="c">Am</b>Mussels, <b class="c">Dm</b>alive, <b class="c">G7</b>alive, <b class="c">C</b>oh&#x27;.</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">3</span><div class="l"><b class="c">C</b>She died of a <b class="c">Am</b>fever,</div><div class="l">And <b class="c">Dm</b>no one could <b class="c">G7</b>save her</div><div class="l">And <b class="c">C</b>that was the <b class="c">Am</b>end of sweet <b class="c">Dm</b>Mollie Ma<b class="c">G7</b>lone.</div><div class="l">Now her <b class="c">C</b>ghost wheels <b class="c">Am</b>her barrow,</div><div class="l">Through the <b class="c">Dm</b>streets broad and <b class="c">G7</b>narrow,</div><div class="l">Crying <b class="c">C</b>&#x27;Cockles and <b class="c">Am</b>Mussels, <b class="c">Dm</b>alive, <b class="c">G7</b>alive, <b class="c">C</b>oh&#x27;.</div></div>
+<div class="st"><div class="cue">Refrain 2×</div></div></div>
+</section>
+<section class="song" id="wellerman">
+  <header class="sh"><span class="nr">6</span><div class="sht"><h3>Wellerman</h3>
+  <p class="credit">Traditional (Neuseeland, um 1860)</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart Am</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">Am</b>There once was a ship that put to sea</div><div class="l">And the <b class="c">Dm</b>name of the ship was the <b class="c">Am</b>Billy of Tea</div><div class="l">The <b class="c">Am</b>winds blew hard, her bow dipped down</div><div class="l">O <b class="c">E7</b>blow, my bully boys, <b class="c">Am</b>blow</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l"><b class="c">F</b>Soon may the <b class="c">C</b>Wellerman come</div><div class="l">To <b class="c">Dm</b>bring us sugar and <b class="c">Am</b>tea and rum</div><div class="l"><b class="c">F</b>One day, when the <b class="c">C</b>tonguin’ is done,</div><div class="l">We’ll <b class="c">E7</b>take our leave and <b class="c">Am</b>go</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l">She <b class="c">Am</b>had not been two weeks from shore</div><div class="l">When <b class="c">Dm</b>down on her a <b class="c">Am</b>right whale bore</div><div class="l">The <b class="c">Am</b>captain called all hands and swore</div><div class="l">He&#x27;d <b class="c">E7</b>take that whale in <b class="c">Am</b>tow</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">3</span><div class="l"><b class="c">Am</b>Before the boat had hit the water</div><div class="l">The <b class="c">Dm</b>whale&#x27;s tail came <b class="c">Am</b>up and caught her</div><div class="l">All <b class="c">Am</b>hands to the side, harpooned and fought her</div><div class="l">When <b class="c">E7</b>she dived down <b class="c">Am</b>below</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">4</span><div class="l">No line was cut, no whale was freed</div><div class="l">The captain&#x27;s mind was not of greed</div><div class="l">And he belonged to the Whaleman&#x27;s creed</div><div class="l">She took that ship in tow (huh)</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st"><div class="l">Da-da-da-da-da</div><div class="l">Da-da-da-da-da-da-da</div><div class="l">Da-da-da-da-da-da-da-da-da-da-da</div></div>
+<div class="st has-n"><span class="vn">5</span><div class="l">For forty days or even more</div><div class="l">The line went slack then tight once more</div><div class="l">All boats were lost, there were only four</div><div class="l">But still that whale did go (huh)</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">6</span><div class="l">As far as I&#x27;ve heard, the fight&#x27;s still on</div><div class="l">The line&#x27;s not cut, and the whale&#x27;s not gone</div><div class="l">The Wellerman makes his regular call</div><div class="l">To encourage the captain, crew and all (huh)</div></div>
+<div class="st"><div class="cue">Refrain</div></div></div>
+</section>
+<section class="song" id="im-a-man-you-dont-meet-every-day">
+  <header class="sh"><span class="nr">7</span><div class="sht"><h3>I&#x27;m a Man You Don&#x27;t Meet Every Day</h3>
+  <p class="credit">Traditional (Schottland)</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart G</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">Oh my <b class="c">G</b>name is Mark <b class="c">D</b>Finn I&#x27;m a <b class="c">G</b>canny gun <b class="c">C</b>man</div><div class="l">And a <b class="c">G</b>roving young <b class="c">D</b>fellow <b class="c">G</b>I&#x27;ve <b class="c">D</b>been</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l">So be easy <b class="c">G</b>and free <b class="c">D</b>when you&#x27;re <b class="c">G</b>drinking with <b class="c">C</b>me</div><div class="l">I&#x27;m a <b class="c">G</b>man you <b class="c">D</b>don&#x27;t meet <b class="c">G</b>every <b class="c">D</b>day</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l">I don’t have <b class="c">G</b>acres of <b class="c">D</b>land or <b class="c">G</b>men at <b class="c">C</b>command</div><div class="l">I have <b class="c">G</b>always <b class="c">D</b>a Euro <b class="c">G</b>to <b class="c">D</b>spare</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">3</span><div class="l">So come fill <b class="c">G</b>up your <b class="c">D</b>glasses of <b class="c">G</b>brandy and <b class="c">C</b>wine</div><div class="l">Whatever <b class="c">G</b>it <b class="c">D</b>costs I <b class="c">G</b>will <b class="c">D</b>pay</div></div>
+<div class="st"><div class="cue">Refrain</div></div></div>
+</section>
+<section class="song" id="whiskey-in-the-jar">
+  <header class="sh"><span class="nr">8</span><div class="sht"><h3>Whiskey in the Jar</h3>
+  <p class="credit">Traditional (Irland)</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart C</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">C</b> <b class="c">Am</b> <b class="c">C</b>As I was a goin&#x27; over the <b class="c">Am</b>far famed Kerry mountains</div><div class="l">I <b class="c">F</b>met with Captain Farrell and his <b class="c">C</b>money he was <b class="c">Am</b>counting</div><div class="l">I <b class="c">C</b>first produced my pistol and I <b class="c">Am</b>then produced my rapier</div><div class="l">Said <b class="c">F</b>&quot;Stand and deliver&quot; for you <b class="c">C</b>are my bold deceiver</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l">Musha <b class="c">G</b>ring dum-a doo dum-a da</div><div class="l"><b class="c">C</b>Whack for the daddy-o. <b class="c">F</b>whack for the daddy-o</div><div class="l">There&#x27;s <b class="c">C</b>whiskey <b class="c">G7</b>in the <b class="c">C</b>jar.</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l">I <b class="c">C</b>counted out his money and it <b class="c">Am</b>made a pretty penny</div><div class="l">I <b class="c">F</b>put it in me pocket and I <b class="c">C</b>brought it home to <b class="c">Am</b>Jenny</div><div class="l">She <b class="c">C</b>said and she swore that she <b class="c">Am</b>never would deceive me</div><div class="l">But the <b class="c">F</b>devil take the women for they <b class="c">C</b>never can be <b class="c">Am</b>easy</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">3</span><div class="l">I <b class="c">C</b>went into my chamber, all <b class="c">Am</b>for to take a slumber</div><div class="l">I <b class="c">F</b>dreamt of gold and jewels and for <b class="c">C</b>sure it was no <b class="c">Am</b>wonder</div><div class="l">But <b class="c">C</b>Jenny drew me charges and she <b class="c">Am</b>filled them up with water</div><div class="l">Then <b class="c">F</b>sent for captain Farrell to be <b class="c">C</b>ready for the <b class="c">Am</b>slaughter.</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">4</span><div class="l">It was <b class="c">C</b>early in the morning, just be<b class="c">Am</b>fore I rose to travel</div><div class="l">The <b class="c">F</b>guards were all around me and <b class="c">C</b>likewise Captain <b class="c">Am</b>Farrell</div><div class="l">I <b class="c">C</b>first produced me pistol for she <b class="c">Am</b>stole away me rapier</div><div class="l">But I <b class="c">F</b>couldn&#x27;t shoot the water, so a <b class="c">C</b>prisoner I was <b class="c">Am</b>taken.</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">5</span><div class="l">If <b class="c">C</b>anyone can aid me, it&#x27;s my <b class="c">Am</b>brother in the army,</div><div class="l">If <b class="c">F</b>I can find his station in <b class="c">C</b>Cork or in Kill-<b class="c">Am</b>arney.</div><div class="l">And <b class="c">C</b>if he&#x27;ll come and save me, we&#x27;ll go <b class="c">Am</b>roving near Kilkenny,</div><div class="l">and I <b class="c">F</b>swear he&#x27;ll treat me better than me <b class="c">C</b>darling sportling <b class="c">Am</b>Jenny.</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">6</span><div class="l">Now <b class="c">C</b>some men take delight in the <b class="c">Am</b>drinking and the roving,</div><div class="l">But <b class="c">F</b>others take delight in the <b class="c">C</b>gambling and the <b class="c">Am</b>smoking.</div><div class="l">But <b class="c">C</b>I take delight in the <b class="c">Am</b>juice of the barley,</div><div class="l">and <b class="c">F</b>courting pretty Jenny in the <b class="c">C</b>morning bright and <b class="c">Am</b>early.</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st"><div class="cue">Letzte Zeile langsamer</div><div class="l">Musha <b class="c">G</b>ring dum-a doo dum-a da</div><div class="l"><b class="c">C</b>Whack for the daddy-o. <b class="c">F</b>whack for the daddy-o</div><div class="l">There&#x27;s <b class="c">C</b>whiskey <b class="c">G7</b>in the <b class="c">C</b>jar.</div></div></div>
+</section>
+<section class="song" id="auld-lang-syne">
+  <header class="sh"><span class="nr">9</span><div class="sht"><h3>Auld Lang Syne</h3>
+  <p class="credit">Text: Robert Burns (1788) · Melodie: Traditional (Schottland)</p><div class="tags"><span class="tag free">gemeinfrei</span><span class="tag key chords-only">Tonart C</span></div></div></header>
+  
+  <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">C</b>Should auld <b class="c">G</b>acquaintance be forgot</div><div class="l">And <b class="c">C</b>never brought to <b class="c">F</b>mind</div><div class="l">Should <b class="c">C</b>auld acquaintance <b class="c">G</b>be forgot</div><div class="l">And <b class="c">F</b>days of auld <b class="c">G7</b>lang <b class="c">C</b>syne</div></div>
+<div class="st"><div class="lab">Refrain</div><div class="l"><b class="c">C</b>For auld lang <b class="c">G</b>syne, my dear,</div><div class="l">For <b class="c">C</b>auld lang <b class="c">F</b>syne,</div><div class="l">We&#x27;ll <b class="c">C</b>take a cup <b class="c">G</b>o&#x27;kindness yet</div><div class="l">And <b class="c">F</b>days of auld <b class="c">G7</b>lang <b class="c">C</b>syne</div></div>
+<div class="st has-n"><span class="vn">2</span><div class="l">We too have run around the slopes</div><div class="l">And picked the daisies fine</div><div class="l">We&#x27;ve londoned many weary foot</div><div class="l">Since auld lang syne</div></div>
+<div class="st"><div class="cue">Refrain</div></div>
+<div class="st has-n"><span class="vn">3</span><div class="l">We too have paddled in the stream</div><div class="l">From morning sun to night</div><div class="l">But the seas between us broad have roared</div><div class="l">From auld lang syne</div></div>
+<div class="st"><div class="cue">Refrain</div></div></div>
+</section>
+
+  <section class="more" aria-labelledby="moreh">
+    <h2 id="moreh">Weitere Lieder: Text &amp; Akkorde auf Ultimate Guitar</h2>
+    <ul><li><a href="https://tabs.ultimate-guitar.com/tab/the-beach-boys/sloop-john-b-chords-16795" target="_blank" rel="noopener">Sloop John B ↗</a> <em>Traditional, Fassung der Beach Boys</em></li><li><a href="https://tabs.ultimate-guitar.com/tab/the-decemberists/mariners-revenge-song-chords-271523" target="_blank" rel="noopener">The Mariner&#x27;s Revenge Song ↗</a> <em>The Decemberists</em></li><li><a href="https://tabs.ultimate-guitar.com/tab/hans-albers/la-paloma-chords-1769174" target="_blank" rel="noopener">La Paloma ↗</a> <em>Hans Albers, Text: Helmut Käutner</em></li><li><a href="https://tabs.ultimate-guitar.com/tab/the-pogues/dirty-old-town-chords-814642" target="_blank" rel="noopener">Dirty Old Town ↗</a> <em>Ewan MacColl, The Pogues</em></li><li><a href="https://tabs.ultimate-guitar.com/tab/rio-reiser/uebers-meer-chords-2084611" target="_blank" rel="noopener">Übers Meer ↗</a> <em>Rio Reiser</em></li><li><a href="https://tabs.ultimate-guitar.com/tab/3142391" target="_blank" rel="noopener">Nehmt Abschied, Brüder ↗</a> <em>Text: Claus Ludwig Laue, Melodie: Auld Lang Syne</em></li><li><a href="https://tabs.ultimate-guitar.com/tab/reinhard-mey/gute-nacht-freunde-chords-947561" target="_blank" rel="noopener">Gute Nacht, Freunde ↗</a> <em>Reinhard Mey</em></li><li><a href="https://tabs.ultimate-guitar.com/tab/luke-kelly/raglan-road-chords-1045285" target="_blank" rel="noopener">On Raglan Road ↗</a> <em>Patrick Kavanagh, Luke Kelly</em></li></ul>
+  </section>
+
+  <footer class="about">
+    <p>Lieder zum gemeinsamen Singen. Hier stehen nur gemeinfreie Lieder mit Text und Akkorden. Die Texte geschützter Lieder findest du über die Links oben.</p>
+    <p>Kontakt: Mark Finnern</p>
+  </footer>
+</main>
+
+<div class="scroller" id="scroller" role="group" aria-label="Automatisch scrollen">
+  <button class="btn sm sp" id="sSlower" type="button" aria-label="Langsamer scrollen">−</button>
+  <button class="btn" id="sPlay" type="button" aria-pressed="false">▶ Scrollen</button>
+  <button class="btn sm sp" id="sFaster" type="button" aria-label="Schneller scrollen">+</button>
+</div>
+
+<script>
+(function () {
+  var body = document.body, root = document.documentElement;
+  function get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }
+  function set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }
+
+  var tChords = document.getElementById("tChords");
+  function applyChords(on) { body.classList.toggle("show-chords", on); tChords.setAttribute("aria-pressed", on ? "true" : "false"); }
+  applyChords(get("fl-chords") === "1");
+  tChords.addEventListener("click", function () { var on = !body.classList.contains("show-chords"); applyChords(on); set("fl-chords", on ? "1" : "0"); });
+
+  var size = parseFloat(get("fl-size")) || 1.15;
+  function applySize() { root.style.setProperty("--lyric-size", size.toFixed(2) + "rem"); }
+  applySize();
+  document.getElementById("tSmaller").addEventListener("click", function () { size = Math.max(0.95, size - 0.1); applySize(); set("fl-size", size); });
+  document.getElementById("tBigger").addEventListener("click", function () { size = Math.min(1.75, size + 0.1); applySize(); set("fl-size", size); });
+
+  var tWake = document.getElementById("tWake"), lock = null;
+  function wakeOff() { tWake.setAttribute("aria-pressed", "false"); tWake.textContent = "Display an"; }
+  tWake.addEventListener("click", function () {
+    if (lock) { lock.release().catch(function () {}); lock = null; wakeOff(); return; }
+    if (!("wakeLock" in navigator)) { tWake.textContent = "Geht hier nicht"; setTimeout(wakeOff, 2000); return; }
+    navigator.wakeLock.request("screen").then(function (l) {
+      lock = l; tWake.setAttribute("aria-pressed", "true"); tWake.textContent = "Display bleibt an";
+      l.addEventListener("release", function () { lock = null; wakeOff(); });
+    }).catch(function () { tWake.textContent = "Geht hier nicht"; setTimeout(wakeOff, 2000); });
+  });
+  var tQr = document.getElementById("tQr");
+  function qr(on) { tQr.setAttribute("aria-pressed", on ? "true" : "false"); }
+  tQr.addEventListener("click", function () { qr(tQr.getAttribute("aria-pressed") !== "true"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") qr(false); });
+  // Automatisch scrollen: Geschwindigkeit in Stufen (Pixel pro Sekunde), pausiert beim Berühren
+  var SPEEDS = [6, 9, 12, 16, 21, 28, 38, 50, 65], scroller = document.getElementById("scroller"),
+      sPlay = document.getElementById("sPlay"), lvl = parseInt(get("fl-scroll"), 10);
+  if (!(lvl >= 0 && lvl < SPEEDS.length)) lvl = 3;
+  var running = false, held = false, last = 0, rest = 0;
+  function label() { sPlay.textContent = running ? "❚❚ Tempo " + (lvl + 1) : "▶ Scrollen"; }
+  function atEnd() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2; }
+  function step(ts) {
+    if (!running) return;
+    if (last && !held) {
+      rest += SPEEDS[lvl] * Math.min(ts - last, 100) / 1000;
+      var n = Math.floor(rest);
+      if (n >= 1) { window.scrollTo({ top: window.scrollY + n, behavior: "instant" }); rest -= n; }
+      if (atEnd()) { stop(); return; }
+    }
+    last = ts; requestAnimationFrame(step);
+  }
+  function start() { if (atEnd()) window.scrollTo({ top: 0, behavior: "instant" }); running = true; last = 0; rest = 0; scroller.classList.add("on"); sPlay.setAttribute("aria-pressed", "true"); label(); requestAnimationFrame(step); }
+  function stop() { running = false; scroller.classList.remove("on"); sPlay.setAttribute("aria-pressed", "false"); label(); }
+  sPlay.addEventListener("click", function () { running ? stop() : start(); });
+  function speed(d) { lvl = Math.max(0, Math.min(SPEEDS.length - 1, lvl + d)); set("fl-scroll", lvl); label(); }
+  document.getElementById("sSlower").addEventListener("click", function () { speed(-1); });
+  document.getElementById("sFaster").addEventListener("click", function () { speed(1); });
+  window.addEventListener("touchstart", function (e) { if (!(e.target instanceof Node && scroller.contains(e.target))) held = true; }, { passive: true });
+  window.addEventListener("touchend", function () { held = false; last = 0; }, { passive: true });
+  window.addEventListener("touchcancel", function () { held = false; last = 0; }, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sea Shanties + Irish Songs</title>
+<style>
+/* Schriften selbst gehostet (DSGVO), Alegreya & Alegreya Sans, SIL OFL 1.1, siehe friedenslieder/fonts/OFL.txt; Akkorde: Atkinson Hyperlegible (Braille Institute), SIL OFL 1.1, siehe friedenslieder/fonts/OFL-Atkinson-Hyperlegible.txt */
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 400; font-display: swap; src: url("../friedenslieder/fonts/alegreya-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 600; font-display: swap; src: url("../friedenslieder/fonts/alegreya-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 800; font-display: swap; src: url("../friedenslieder/fonts/alegreya-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-style: italic; font-weight: 400; font-display: swap; src: url("../friedenslieder/fonts/alegreya-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../friedenslieder/fonts/alegreya-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../friedenslieder/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("../friedenslieder/fonts/alegreya-sans-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../friedenslieder/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+/* Layout: eine ruhige Lesespalte fürs Handy in der Hand; oben eine Leiste mit Akkorde/Schriftgröße/Display */
+:root {
+  --bg: #EDF0EA; --surface: #FAFBF8; --ink: #17202A; --muted: #56616A; --line: #D3D9D0;
+  --accent: #46652A; --accent-soft: #E1E8D6; --carried: #86986E;
+  --gema: #96460F; --gema-soft: #F4E3D4; --own: #2C5677; --own-soft: #DCE7F0;
+  --f-lyric: "Alegreya", Georgia, "Times New Roman", serif;
+  --f-chord: "Atkinson Hyperlegible", var(--f-ui);
+  --f-ui: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lyric-size: 1.15rem; --crow: 0em;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F151B; --surface: #161E26; --ink: #E5EAE2; --muted: #9AA6AE; --line: #29333D;
+  --accent: #AECB86; --accent-soft: #212C1A; --carried: #7C8F66;
+  --gema: #E9A46C; --gema-soft: #372515; --own: #9DC4E2; --own-soft: #182A38; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F151B; --surface: #161E26; --ink: #E5EAE2; --muted: #9AA6AE; --line: #29333D;
+  --accent: #AECB86; --accent-soft: #212C1A; --carried: #7C8F66;
+  --gema: #E9A46C; --gema-soft: #372515; --own: #9DC4E2; --own-soft: #182A38; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 16px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 40rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px }
+
+/* Kopf */
+.top { padding-block: 1.6rem 1.2rem; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: .5rem }
+.top > * { grid-column: 1 }
+.eyebrow { font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent) }
+h1 { font-family: var(--f-lyric); font-weight: 800; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1; margin: 0; text-wrap: balance }
+.when { margin: 0; color: var(--muted); font-weight: 500 }
+.motto { margin: .4rem 0 0; font-family: var(--f-lyric); font-style: italic; font-size: 1.15rem }
+
+/* So singen wir */
+.how { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; display: grid; gap: .6rem; margin-block: .4rem 1.2rem }
+.how h2 { margin: 0; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem }
+.steps li { display: grid; gap: .1rem; padding: .5rem .6rem; border-radius: 8px; background: var(--accent-soft) }
+.steps b { font-family: var(--f-lyric); font-size: 1.15rem }
+.steps span { font-size: .85rem; color: var(--muted); line-height: 1.3 }
+.steps i { font-style: normal; font-weight: 800; color: var(--accent); font-size: .8rem }
+
+/* Leiste */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar .wrap { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding-block: .5rem }
+.bar a.home { font-weight: 800; text-decoration: none; margin-right: auto; font-size: .95rem }
+.btn { font: inherit; font-weight: 700; font-size: .9rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: .35rem .75rem; cursor: pointer; min-height: 2.2rem }
+.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface) }
+.btn.sm { padding-inline: .6rem }
+
+/* Ablauf */
+.toc h2, .more h2 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 .5rem }
+.toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+.toc li { border-bottom: 1px solid var(--line) }
+.toc a, .toc .slot { display: flex; gap: .7rem; align-items: baseline; padding: .55rem 0; text-decoration: none }
+.toc .tn { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent); min-width: 1.4rem; text-align: right }
+.toc .tt { font-family: var(--f-lyric); font-size: 1.12rem; font-weight: 600; min-width: 0 }
+.toc .slot .tt { font-family: var(--f-ui); font-style: italic; font-weight: 500; color: var(--muted); font-size: .95rem }
+.toc .tnote { margin-left: auto; font-size: .8rem; color: var(--muted); white-space: nowrap }
+
+/* Lieder */
+.song { padding-block: 1.6rem .6rem; border-top: 2px solid var(--ink); margin-top: 1.6rem; scroll-margin-top: 4rem; display: grid; gap: .9rem }
+.sh { display: flex; gap: .8rem; align-items: flex-start }
+.nr { font-family: var(--f-lyric); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--accent); min-width: 1.6rem }
+.sht { display: grid; gap: .3rem; min-width: 0 }
+.sh h3 { font-family: var(--f-lyric); font-weight: 800; font-size: 1.6rem; line-height: 1.1; margin: 0; text-wrap: balance }
+.credit { margin: 0; color: var(--muted); font-size: .9rem }
+.tags { display: flex; flex-wrap: wrap; gap: .3rem }
+.tag { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted) }
+.tag.free { background: var(--accent-soft); color: var(--accent); border-color: transparent }
+.tag.own { background: var(--own-soft); color: var(--own); border-color: transparent }
+.tag.gema { background: var(--gema-soft); color: var(--gema); border-color: transparent }
+.tag.new { border-color: var(--accent); color: var(--accent) }
+
+.ein { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
+.einl { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem }
+.ein ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .2rem }
+.ein li { padding-left: 1rem; position: relative; font-size: .95rem; line-height: 1.35 }
+.ein li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-weight: 800 }
+.nolyr { margin: 0; font-style: italic; color: var(--muted) }
+.rufe { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
+.rufe ol { margin: 0; padding-left: 1.6rem; display: grid; gap: .25rem }
+.rufe li { font-size: .95rem; line-height: 1.35 }
+.rufe li::marker { color: var(--accent); font-weight: 800 }
+.rufe .rt { font-weight: 700 }
+.rufe .rr { color: var(--muted); font-size: .85em; margin-left: .45rem }
+.bild { margin: 0 }
+.bild img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line) }
+.hint { margin: 0; font-size: .82rem; color: var(--muted) }
+
+/* Liedtext mit Akkorden */
+.lyr { font-family: var(--f-lyric); font-size: var(--lyric-size); line-height: 1.32; display: grid; gap: 1.05em }
+.grp { font-family: var(--f-ui); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: .4em 0 -.4em; border-top: 1px dashed var(--line); padding-top: .8em }
+.st { position: relative; display: grid; gap: .05em }
+.st.has-n { padding-left: 1.7em }
+.vn { position: absolute; left: 0; top: var(--crow); font-family: var(--f-ui); font-weight: 800; color: var(--muted); font-size: .85em }
+.lab { font-family: var(--f-ui); font-size: .72em; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent) }
+.cue { font-family: var(--f-ui); font-style: italic; color: var(--muted); font-size: .85em }
+.cue::before { content: "↻ " }
+.l { min-width: 0; overflow-wrap: anywhere }
+.c { display: none; position: relative; top: -.4em; font-family: var(--f-chord); font-weight: 700; font-size: .8em; line-height: 1; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: .12em .3em; margin-right: .06em; white-space: nowrap }
+.c.tl { color: var(--carried); font-weight: 700; background: transparent; box-shadow: inset 0 0 0 1px var(--line) }
+body.show-chords .c { display: inline }
+body.show-chords .lyr { line-height: 1.5 }
+.crow { gap: .4em; display: none }
+body.show-chords .crow { display: flex }
+.chip { font-family: var(--f-chord); font-weight: 700; color: var(--accent); font-size: .9em }
+.chip.tl { color: var(--carried) }
+
+.chords-only { display: none }
+body.show-chords .chords-only { display: revert }
+body.show-chords .tag.chords-only { display: inline-block }
+.progs { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
+body.show-chords .progs { display: grid; gap: .45rem }
+.plabel { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.progs .st { gap: .45rem }
+.prog { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: .6rem; align-items: baseline }
+.plab { font-size: .85rem; color: var(--muted) }
+.prog .crow { display: flex; flex-wrap: wrap; gap: .25rem .55rem }
+.prog .chip { font-size: 1rem }
+
+/* Fuß */
+.more ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem }
+.more li span { font-family: var(--f-lyric); font-weight: 600; font-size: 1.05rem }
+.more li em { color: var(--muted); font-size: .9rem }
+.about { margin-block: 2rem 2.5rem; padding-top: 1.2rem; border-top: 2px solid var(--ink); display: grid; gap: .7rem; color: var(--muted); font-size: .95rem }
+.about p { margin: 0 }
+.about strong { color: var(--ink) }
+
+@media (max-width: 380px) { .steps { grid-template-columns: minmax(0, 1fr) } .prog { grid-template-columns: minmax(0, 1fr); gap: .1rem } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+.qr { grid-column: 2; grid-row: 1 / span 3; align-self: start; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; line-height: 0 }
+.qr img { width: 80px; height: 80px; display: block }
+.qr[aria-pressed="true"] { position: fixed; inset: 0; z-index: 50; margin: auto; width: min(85vw, 360px); height: min(85vw, 360px); padding: 12px; cursor: zoom-out; box-shadow: 0 0 0 100vmax rgba(0,0,0,.6) }
+.qr[aria-pressed="true"] img { width: 100%; height: 100% }
+.ext { margin: 0; font-weight: 700 }
+.ext a { color: var(--accent) }
+/* Automatisch scrollen: schwebende Steuerung unten rechts, mit dem Daumen erreichbar */
+.scroller { position: fixed; z-index: 6; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); display: flex; gap: .3rem; padding: .3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.15) }
+.scroller .sp { display: none }
+.scroller.on .sp { display: inline-flex; align-items: center; justify-content: center }
+.scroller #sPlay { font-variant-numeric: tabular-nums }
+body { padding-bottom: 4.5rem }
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Werkzeuge">
+  <div class="wrap">
+    <a class="home" href="#ablauf">Lieder</a>
+    <button class="btn" id="tChords" type="button" aria-pressed="false">Akkorde</button>
+    <button class="btn sm" id="tSmaller" type="button" aria-label="Schrift kleiner">A−</button>
+    <button class="btn sm" id="tBigger" type="button" aria-label="Schrift größer">A+</button>
+    <button class="btn" id="tWake" type="button" aria-pressed="false">Display an</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="top">
+    <div class="eyebrow">Liederbuch</div>
+    <h1>Sea Shanties + Irish Songs</h1>
+    <button class="qr" id="tQr" type="button" aria-pressed="false" aria-label="QR-Code zum Liederbuch, antippen zum Vergrößern" title="Antippen zum Vergrößern"><img src="qr-shanties.png" width="80" height="80" alt="QR-Code zu finnern.com/shanties"></button>
+    <p class="when">{{EVENT}}</p>
+  </header>
+
+  <section class="toc" id="ablauf" aria-labelledby="toch">
+    <h2 id="toch">Lieder</h2>
+    <ol>
+{{TOC}}
+    </ol>
+  </section>
+
+{{SONGS}}
+
+  <section class="more" aria-labelledby="moreh">
+    <h2 id="moreh">Weitere Lieder: Text &amp; Akkorde auf Ultimate Guitar</h2>
+    <ul>{{VORTRAG}}</ul>
+  </section>
+
+  <footer class="about">
+    <p>Lieder zum gemeinsamen Singen. Hier stehen nur gemeinfreie Lieder mit Text und Akkorden. Die Texte geschützter Lieder findest du über die Links oben.</p>
+    <p>Kontakt: Mark Finnern</p>
+  </footer>
+</main>
+
+<div class="scroller" id="scroller" role="group" aria-label="Automatisch scrollen">
+  <button class="btn sm sp" id="sSlower" type="button" aria-label="Langsamer scrollen">−</button>
+  <button class="btn" id="sPlay" type="button" aria-pressed="false">▶ Scrollen</button>
+  <button class="btn sm sp" id="sFaster" type="button" aria-label="Schneller scrollen">+</button>
+</div>
+
+<script>
+(function () {
+  var body = document.body, root = document.documentElement;
+  function get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }
+  function set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }
+
+  var tChords = document.getElementById("tChords");
+  function applyChords(on) { body.classList.toggle("show-chords", on); tChords.setAttribute("aria-pressed", on ? "true" : "false"); }
+  applyChords(get("fl-chords") === "1");
+  tChords.addEventListener("click", function () { var on = !body.classList.contains("show-chords"); applyChords(on); set("fl-chords", on ? "1" : "0"); });
+
+  var size = parseFloat(get("fl-size")) || 1.15;
+  function applySize() { root.style.setProperty("--lyric-size", size.toFixed(2) + "rem"); }
+  applySize();
+  document.getElementById("tSmaller").addEventListener("click", function () { size = Math.max(0.95, size - 0.1); applySize(); set("fl-size", size); });
+  document.getElementById("tBigger").addEventListener("click", function () { size = Math.min(1.75, size + 0.1); applySize(); set("fl-size", size); });
+
+  var tWake = document.getElementById("tWake"), lock = null;
+  function wakeOff() { tWake.setAttribute("aria-pressed", "false"); tWake.textContent = "Display an"; }
+  tWake.addEventListener("click", function () {
+    if (lock) { lock.release().catch(function () {}); lock = null; wakeOff(); return; }
+    if (!("wakeLock" in navigator)) { tWake.textContent = "Geht hier nicht"; setTimeout(wakeOff, 2000); return; }
+    navigator.wakeLock.request("screen").then(function (l) {
+      lock = l; tWake.setAttribute("aria-pressed", "true"); tWake.textContent = "Display bleibt an";
+      l.addEventListener("release", function () { lock = null; wakeOff(); });
+    }).catch(function () { tWake.textContent = "Geht hier nicht"; setTimeout(wakeOff, 2000); });
+  });
+  var tQr = document.getElementById("tQr");
+  function qr(on) { tQr.setAttribute("aria-pressed", on ? "true" : "false"); }
+  tQr.addEventListener("click", function () { qr(tQr.getAttribute("aria-pressed") !== "true"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") qr(false); });
+  // Automatisch scrollen: Geschwindigkeit in Stufen (Pixel pro Sekunde), pausiert beim Berühren
+  var SPEEDS = [6, 9, 12, 16, 21, 28, 38, 50, 65], scroller = document.getElementById("scroller"),
+      sPlay = document.getElementById("sPlay"), lvl = parseInt(get("fl-scroll"), 10);
+  if (!(lvl >= 0 && lvl < SPEEDS.length)) lvl = 3;
+  var running = false, held = false, last = 0, rest = 0;
+  function label() { sPlay.textContent = running ? "❚❚ Tempo " + (lvl + 1) : "▶ Scrollen"; }
+  function atEnd() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2; }
+  function step(ts) {
+    if (!running) return;
+    if (last && !held) {
+      rest += SPEEDS[lvl] * Math.min(ts - last, 100) / 1000;
+      var n = Math.floor(rest);
+      if (n >= 1) { window.scrollTo({ top: window.scrollY + n, behavior: "instant" }); rest -= n; }
+      if (atEnd()) { stop(); return; }
+    }
+    last = ts; requestAnimationFrame(step);
+  }
+  function start() { if (atEnd()) window.scrollTo({ top: 0, behavior: "instant" }); running = true; last = 0; rest = 0; scroller.classList.add("on"); sPlay.setAttribute("aria-pressed", "true"); label(); requestAnimationFrame(step); }
+  function stop() { running = false; scroller.classList.remove("on"); sPlay.setAttribute("aria-pressed", "false"); label(); }
+  sPlay.addEventListener("click", function () { running ? stop() : start(); });
+  function speed(d) { lvl = Math.max(0, Math.min(SPEEDS.length - 1, lvl + d)); set("fl-scroll", lvl); label(); }
+  document.getElementById("sSlower").addEventListener("click", function () { speed(-1); });
+  document.getElementById("sFaster").addEventListener("click", function () { speed(1); });
+  window.addEventListener("touchstart", function (e) { if (!(e.target instanceof Node && scroller.contains(e.target))) held = true; }, { passive: true });
+  window.addEventListener("touchend", function () { held = false; last = 0; }, { passive: true });
+  window.addEventListener("touchcancel", function () { held = false; last = 0; }, { passive: true });
+})();
+</script>
+</body>
+</html>

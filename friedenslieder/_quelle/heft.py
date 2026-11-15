@@ -7,7 +7,7 @@ Aufruf (im Ordner friedenslieder/):
 DRUCKORDNER (Standard: ~/Documents/finnern/Friedenslieder-Druck) liegt bewusst
 NICHT im Repo: dort stehen Texte, die nur gedruckt, aber nicht veröffentlicht
 werden (gleichnamige .md-Dateien ersetzen die aus _quelle/lieder), dazu
-banner.jpg (Titelblatt, volle Breite) und plakat.png (spaltenbreit). Ergebnis im DRUCKORDNER:
+banner.jpg (Titelblatt, volle Breite), plakat.png (spaltenbreit) und karte.png (Rufe-Karte vor Give Peace). Ergebnis im DRUCKORDNER:
     Liedheft-A5.pdf        Seiten in Lesereihenfolge (zum Ansehen)
     Liedheft-Druck-A4-falten.pdf     A4 quer, beidseitig, kurze Kante wenden, in der Mitte falten
     Liedheft-Druck-A4-schneiden.pdf  dasselbe, aber in der Mitte schneiden: zwei A5-Blätter
@@ -143,6 +143,12 @@ def seite(fs, plakat_nach=None, neu=()):
     qr = (ROOT / "qr-friedenslieder.png").as_uri()
     # Seitenumbruch im Mehrspaltensatz geht nur über einen neuen Spaltenblock
     teile = [('</main><main class="neu">' if str(i + 1) in neu else "") + lied_html(i + 1, n) for i, (n, _) in enumerate(SETLIST)]
+    # Karte zu den Rufen (karte.png) über die ganze Breite direkt vor „Give Peace a Chance“
+    if bild("karte"):
+        gp = next((i for i, (n, _) in enumerate(SETLIST) if n.startswith("give-peace")), len(SETLIST))
+        k = "karte neu" if "99" in neu else "karte"
+        teile.insert(gp, f'</main><figure class="{k}"><span class="mk">§A99§</span><img src="{bild("karte")}" alt="">'
+                         f'<span class="mk">§E99§</span></figure><main>')
     if bild("plakat") and plakat_nach is not None:
         teile.insert(plakat_nach, f'<figure class="plakat"><img src="{bild("plakat")}" alt=""></figure>')
     # Titelseite mit Foto, Plakat und QR-Code (feste Größen, unabhängig von der Liedschrift)
@@ -166,6 +172,8 @@ main {{ column-count: 2; column-gap: 5mm; column-fill: auto; }}
 .neu {{ break-before: page; }}
 .mk {{ font-size: 1px; color: #fff; line-height: 0; }}
 .plakat {{ margin: 0 0 2.2mm; break-inside: avoid; }}
+.karte {{ margin: 0 0 2.5mm; break-inside: avoid; }}
+.karte img {{ width: 100%; display: block; border-radius: 1.5mm; border: .2mm solid #ccc; }}
 .plakat img {{ width: 100%; display: block; border-radius: 1.5mm; }}
 h2 {{ font-size: 1.22em; font-weight: 800; margin: 0; color: #2c4a17; break-after: avoid; }}
 .nr {{ display: inline-block; min-width: 1.2em; color: #86986e; }}
