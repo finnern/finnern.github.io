@@ -7,7 +7,7 @@ Text: Liesel Franz, Musik: Karl-Heinz Weber-Müllenbach, English: draft translat
 1.
 [C]Weihnacht will es wieder werden,
 [Am]auch für Herzen [Em]voller Leid,
-[F]Krieg und Schrecken auf [C]der Erden,
+[F]Krieg und Schrecken [C]auf der Erden,
 [Dm]ei'ne ruh'lo se [G]Zeit,
 [C]ei'ne ruh'[G]lo se [C]Zeit.
 
@@ -21,29 +21,29 @@ Text: Liesel Franz, Musik: Karl-Heinz Weber-Müllenbach, English: draft translat
 3.
 [C]Möge es uns die Seel' erschließen,
 [Am]tröstend, dass wir [Em]nicht allein,
-[F]mög das Schwere nicht [C]verdrießen,
+[F]mög das Schwere [C]nicht verdrießen,
 [Dm]Gottes Sohn will bei uns [G]sein,
 [C]Gottes Sohn will [G]bei uns [C]sein.
 
 ## English
 1.
-[~C]Christmas wants to come and find us,
-[~Am]even hearts so [~Em]full of pain,
-[~F]war and terror all [~C]around us,
-[~Dm]such a restless time a[~G]gain,
-[~C]such a restless [~G]time a[~C]gain.
+[C]Christmas wants to come and find us,
+[Am]even hearts so [Em]full of pain,
+[F]war and terror all [C]around us,
+[Dm]such a restless time a[G]gain,
+[C]such a restless [G]time a[C]gain.
 
 2.
-[~C]Christmas wants to come and find us,
-[~Am]even where our [~Em]joy took flight,
-[~F]where the shepherds went, [~C]they guide us
-[~Dm]to the manger, to the [~G]light,
-[~C]to the manger, [~G]to the [~C]light.
+[C]Christmas wants to come and find us,
+[Am]even where our [Em]joy took flight,
+[F]where the shepherds [C]went, they guide us
+[Dm]to the manger, to the [G]light,
+[C]to the manger, [G]to the [C]light.
 
 3.
-[~C]May it open up our spirits,
-[~Am]comfort us, we're [~Em]not alone,
-[~F]let no burden make [~C]us fear it,
-[~Dm]God's own Son is with his [~G]own,
-[~C]God's own Son is [~G]with his [~C]own.
+[C]May it open up our spirits,
+[Am]comfort us, we're [Em]not alone,
+[F]let no burden [C]make us fear it,
+[Dm]God's own Son is with his [G]own,
+[C]God's own Son is [G]with his [C]own.
 ```

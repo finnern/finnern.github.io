@@ -1,6 +1,7 @@
 # Transeamus usque Bethlehem
 
 Joseph Ignaz Schnabel (c. 1800), Latin text after Luke 2 · Key G · public domain
+Link: Listen on YouTube | https://www.youtube.com/watch?v=YNMLcuWhzmo
 Hinweis: Verse 1 chords checked by playing; lighter chords in verse 2 and the Gloria follow the same pattern, please check.
 
 ```
