@@ -2,7 +2,7 @@
 
 Joseph Ignaz Schnabel (c. 1800), Latin text after Luke 2 · Key G · public domain
 Link: Listen on YouTube | https://www.youtube.com/watch?v=YNMLcuWhzmo
-Hinweis: Verse 1 chords checked by playing; lighter chords in verse 2 and the Gloria follow the same pattern, please check.
+Hinweis: Verse 1 chords checked by playing; chords in verse 2 and the Gloria follow the same pattern, please check.
 
 ```
 1.
@@ -12,14 +12,14 @@ Mariam et [D]Joseph [G]et In[D]fantem
 pos[G]itum in [D]praesepi[G]o.
 
 2.
-[~G]Transeamus, audiamus multitudinem
-mi[~C]litiae coe[~G]lestis lau[~D]dantium [~G]Deum,
-Mariam et [~D]Joseph [~G]et In[~D]fantem
-pos[~G]itum in [~D]praesepi[~G]o.
+[G]Transeamus, audiamus multitudinem
+mi[C]litiae coe[G]lestis lau[D]dantium [G]Deum,
+Mariam et [D]Joseph [G]et In[D]fantem
+pos[G]itum in [D]praesepi[G]o.
 
 ## Gloria
-[~G]Gloria, Gloria in ex[~D]celsis [~G]Deo.
-[~G]Gloria, Gloria et in terra [~D]pax homi[~G]nibus.
-[~C]Bonae volun[~D]tatis, et in [~G]terra pax.
-[~G]Transeamus et [~C]videamus [~G]quod [~D]factum [~G]est.
+[G]Gloria, Gloria in ex[D]celsis [G]Deo.
+[G]Gloria, Gloria et in terra [D]pax homi[G]nibus.
+[C]Bonae volun[D]tatis, et in [G]terra pax.
+[G]Transeamus et [C]videamus [G]quod [D]factum [G]est.
 ```

@@ -1,7 +1,6 @@
 # O Come, All Ye Faithful / Herbei, o ihr Gläubigen
 
 Text: John Francis Wade (1743), English: Frederick Oakeley (1841), German: Friedrich Heinrich Ranke (1823) · Key D · public domain
-Hinweis: [~X]
 
 ```
 ## English
@@ -30,45 +29,47 @@ of [E7]heaven [A]above!
 (Refrain)
 
 3.
-Yea, [~D]Lord, we greet [~A]Thee,
-[~D]born this hap[~A]py morning,
-[~G]Jesus, to [~A]Thee
-be all [~E7]glo[~A]ry giv'n;
-[~D]Word of the [~G]Father,
-[~A]now in [~G]flesh ap[~A]pearing!
+Yea, [D]Lord, we greet [A]Thee,
+[D]born this hap[A]py morning,
+[G]Jesus, to [A]Thee
+be all [E7]glo[A]ry giv'n;
+[D]Word of the [G]Father,
+[A]now in [G]flesh ap[A]pearing!
 
 (Refrain)
 
 ## Deutsch
 1.
-Her[~D]bei, o ihr [~A]Gläub'gen,
-[~D]fröhlich tri[~A]umphieret,
-o [~G]kommet, o [~A]kommet
-nach [~E7]Beth[~A]lehem!
-[~D]Sehet das [~G]Kindlein,
-[~A]uns zum [~G]Heil ge[~A]boren!
+Her[D]bei, o ihr [A]Gläub'gen,
+[D]fröhlich trium[A]phieret,
+o [G]kommet, o [A]kommet
+nach [E7]Beth[A]lehem!
+[D]Sehet das [G]Kindlein,
+[A]uns zum [G]Heil ge[A]boren!
 
 Refrain:
-[~D]O lasset uns anbeten,
+[D]O lasset uns anbeten,
 o lasset uns anbeten,
-o [~G]lasset uns an[~A]be[~D]e[~G]ten
-[~D]den [~A]Kö[~D]nig!
+o [G]lasset uns an[A]be[D]eten
+[G]den [D]Kö[A]nig den [D]Herrn!
 
 2.
-Du [~D]König der [~A]Ehren,
-[~D]Herrscher der [~A]Heerscharen,
-ver[~G]schmähst nicht zu [~A]ruhn
-in Ma[~E7]ri[~A]en Schoß,
-[~D]du wahrer [~G]Gott, von [~A]Ewig[~G]keit ge[~A]boren.
+Du [D]König der [A]Ehren,
+[D]Herrscher der Heer[A]scharen,
+ver[G]schmähst nicht zu [A]ruhn
+in Ma[E7]rien [A]Schoß,
+[D]du wahrer [G]Gott, 
+von [A]Ewig[G]keit ge[A]boren.
 
 (Refrain)
 
 3.
-Kommt, [~D]singet dem [~A]Herren,
-[~D]singt ihm, En[~A]gelchöre!
-Froh[~G]locket, froh[~A]locket,
-ihr [~E7]Se[~A]ligen:
-[~D]Ehre sei [~G]Gott im [~A]Himmel [~G]und auf [~A]Erden!
+Kommt, [D]singet dem [A]Herren,
+[D]singt ihm, En[A]gelchöre!
+Froh[G]locket, froh[A]locket,
+ihr [E7]Seli[A]gen:
+[D]Ehre sei [G]Gott im [A]Himmel 
+[G]und auf [A]Erden!
 
 (Refrain)
 ```
