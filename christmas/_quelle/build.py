@@ -9,19 +9,19 @@ OUT = pathlib.Path(sys.argv[2])
 EVENT = "Christmas songs to sing and play along"
 
 SETLIST = [
-    ("jingle-bells", None),
-    ("oh-tannenbaum", None),
-    ("stille-nacht", None),
     ("we-wish-you-a-merry-christmas", None),
+    ("o-come-all-ye-faithful", None),
     ("schneefloeckchen", None),
     ("we-three-kings", None),
-    ("o-come-all-ye-faithful", None),
+    ("weihnacht-will-es-wieder-werden", None),
+    ("stille-nacht", None),
     ("fum-fum-fum", None),
     ("o-come-o-come-emmanuel", None),
     ("god-rest-ye-merry-gentlemen", None),
     ("lo-how-a-rose", None),
     ("transeamus", None),
-    ("weihnacht-will-es-wieder-werden", None),
+    ("oh-tannenbaum", None),
+    ("jingle-bells", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
