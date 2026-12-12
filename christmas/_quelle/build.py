@@ -24,9 +24,11 @@ SETLIST = [
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
 LINKS = [
-    ("The Little Drummer Boy", "Katherine K. Davis (1941)", "https://www.ultimate-guitar.com/search.php?search_type=title&value=little%20drummer%20boy"),
-    ("Feliz Navidad", "José Feliciano (1970)", "https://www.ultimate-guitar.com/search.php?search_type=title&value=feliz%20navidad"),
-    ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://www.ultimate-guitar.com/search.php?search_type=title&value=baby%20its%20cold%20outside"),
+    ("The Little Drummer Boy", "Katherine K. Davis (1941)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/little-drummer-boy-chords-1196962"),
+    ("Der kleine Trommler", "deutsche Fassung, Heintje", "https://www.guitartabsexplorer.com/heintje/der-kleine-trommler-chords"),
+    ("Feliz Navidad", "José Feliciano (1970)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/feliz-navidad-chords-442344"),
+    ("Feliz Navidad (deutsch)", "deutsche Fassung, Andrea Berg", "https://www.guitartabsexplorer.com/berg-andrea/feliz-navidad-chords"),
+    ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/baby-its-cold-outside-chords-1427909"),
 ]
 
 CHORD = re.compile(r"\[(~?)([^\]]+)\]")
