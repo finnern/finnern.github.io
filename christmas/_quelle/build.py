@@ -17,12 +17,12 @@ SETLIST = [
     ("stille-nacht", None),
     ("fum-fum-fum", None),
     ("o-come-o-come-emmanuel", None),
-    ("god-rest-ye-merry-gentlemen", None),
     ("lo-how-a-rose", None),
     ("kommet-ihr-hirten", None),
     ("transeamus", None),
     ("oh-tannenbaum", None),
     ("jingle-bells", None),
+    ("god-rest-ye-merry-gentlemen", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
