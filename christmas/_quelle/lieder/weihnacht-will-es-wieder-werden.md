@@ -30,7 +30,7 @@ Link: Listen on YouTube | https://www.youtube.com/watch?v=Glws5bp2aXE
 1.
 [C]Christmas wants to come and find us,
 [Am]even hearts so [Em]full of pain,
-[F]war and terror all [C]around us,
+[F]war and terror [C]all around us,
 [Dm]such a restless time a[G]gain,
 [C]such a restless [G]time a[C]gain.
 
