@@ -1,6 +1,7 @@
 # Weihnacht will es wieder werden / Christmas Wants to Come and Find Us
 
 Text: Liesel Franz, Musik: Karl-Heinz Weber-Müllenbach, English: draft translation · Key C · with permission
+Link: Listen on YouTube | https://www.youtube.com/watch?v=Glws5bp2aXE
 
 ```
 ## Deutsch
