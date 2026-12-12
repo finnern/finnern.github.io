@@ -29,7 +29,7 @@ LINKS = [
     ("The Little Drummer Boy", "Katherine K. Davis (1941)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/little-drummer-boy-chords-1196962"),
     ("Der kleine Trommler", "deutsche Fassung, Heintje", "https://www.guitartabsexplorer.com/heintje/der-kleine-trommler-chords"),
     ("Feliz Navidad", "José Feliciano (1970)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/feliz-navidad-chords-442344"),
-    ("Feliz Navidad (deutsch)", "deutsche Fassung, Andrea Berg", "https://www.guitartabsexplorer.com/berg-andrea/feliz-navidad-chords"),
+    ("Feliz Navidad (deutsch)", "Chorfassung „Ein fröhliches Fest“, Arrangement: Peter Schnur", "https://www.peter-schnur.de"),
     ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/baby-its-cold-outside-chords-1427909"),
 ]
 
