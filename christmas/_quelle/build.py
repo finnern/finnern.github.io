@@ -20,6 +20,7 @@ SETLIST = [
     ("o-come-o-come-emmanuel", None),
     ("god-rest-ye-merry-gentlemen", None),
     ("lo-how-a-rose", None),
+    ("transeamus", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
