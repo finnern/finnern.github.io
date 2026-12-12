@@ -33,6 +33,6 @@ sing [Em]fum, [B7]fum, [Em]fum.
 See the [G]little [D7]Jesus [G]crying,
 [D7]don't you [G]cry, O [D7]don't you [G]cry,
 fill the [Am]night with twink[B]ling light.
-[Em]Oh wondrous stars that [B7]shine so bright,
+[Em]O wondrous stars that [B7]shine so bright,
 sing [Em]fum, [B7]fum, [Em]fum.
 ```

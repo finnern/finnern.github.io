@@ -24,7 +24,7 @@ in [G7]himmlischer [C]Ruh'.
 
 ## English
 1.
-Oh [C]snowflake, white [Dm]dancer,
+O [C]snowflake, white [Dm]dancer,
 you [G7]drift from the [C]sky;
 you come from the [F]cloud-tops,
 so [G7]far and so [C]high.
@@ -36,7 +36,7 @@ you paint leaves and [F]flowers,
 how [G7]lovely you [C]are.
 
 3.
-Oh [C]snowflake, you [Dm]cover
+O [C]snowflake, you [Dm]cover
 the [G7]flowers be[C]low;
 then safely they're [F]sleeping
 be[G7]neath the white [C]snow.

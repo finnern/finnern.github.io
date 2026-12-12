@@ -30,22 +30,22 @@ dein [G]Kleid will mich was [C]lehren.
 
 ## English
 1.
-Oh [C]Christmas tree, [G]oh [C]Christmas tree,
+O [C]Christmas tree, [G]o [C]Christmas tree,
 thy [G]leaves are so un[C]changing;
-Oh [C]Christmas tree, [G]oh [C]Christmas tree,
+O [C]Christmas tree, [G]o [C]Christmas tree,
 thy [G]leaves are so un[C]changing;
 Not only [F]green when [G]summer's here,
 but also when it's [C]cold and drear.
-Oh [C]Christmas tree, [G]oh [C]Christmas tree,
+O [C]Christmas tree, [G]o [C]Christmas tree,
 thy [G]leaves are so un[C]changing!
 
 2.
-Oh [C]Christmas tree, [G]oh [C]Christmas tree,
+O [C]Christmas tree, [G]o [C]Christmas tree,
 such [G]pleasure do you [C]bring me!
-Oh [C]Christmas tree, [G]oh [C]Christmas tree,
+O [C]Christmas tree, [G]o [C]Christmas tree,
 such [G]pleasure do you [C]bring me!
 For every [F]year this [G]Christmas tree
 brings to us such [C]joy and glee.
-Oh [C]Christmas tree, [G]oh [C]Christmas tree,
+O [C]Christmas tree, [G]o [C]Christmas tree,
 such [G]pleasure do you [C]bring me!
 ```
