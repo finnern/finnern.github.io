@@ -21,6 +21,7 @@ SETLIST = [
     ("god-rest-ye-merry-gentlemen", None),
     ("lo-how-a-rose", None),
     ("transeamus", None),
+    ("weihnacht-will-es-wieder-werden", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
@@ -132,6 +133,8 @@ def chips(meta, protected):
             tags.append(("gema", "GEMA"))
         elif p in ("Text nicht im Liederbuch", "Text auf unserer Postkarte"):
             continue
+        elif p == "with permission":
+            tags.append(("own", "with permission"))
         elif p == "mit Erlaubnis der Urheber":
             tags.append(("own", "mit Erlaubnis der Urheber"))
         elif p.startswith("public domain"):
