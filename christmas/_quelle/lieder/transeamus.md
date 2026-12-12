@@ -1,24 +1,24 @@
 # Transeamus usque Bethlehem
 
 Joseph Ignaz Schnabel (c. 1800), Latin text after Luke 2 · Key G · public domain
-Hinweis: Chords from Chordify's automatic transcription (Christkönig München recording); placement is approximate, please check by ear.
+Hinweis: Verse 1 chords checked by playing; lighter chords in verse 2 and the Gloria follow the same pattern, please check.
 
 ```
 1.
-[G]Transeamus [C]usque [G]Bethle[D]hem
-[G]et vide[C]amus hoc [D]verbum quod [G]factum est.
-[C]Mariam et [D]Joseph et In[G]fantem
-[D]positum in prae[G]sepio.
+[G]Transeamus usque Bethlehem
+et [C]videamus hoc [G]verbum [D]quod factum [G]est.
+Mariam et [D]Joseph [G]et In[D]fantem
+pos[G]itum in [D]praesepi[G]o.
 
 2.
-[G]Transeamus, [D]audiamus [G]multitu[D]dinem
-[G]militiae coe[A]lestis [G]laudantium [D]Deum,
-[G]Mariam et [D]Joseph et In[G]fantem
-[C]positum in [G]prae[D]sepio.
+[~G]Transeamus, audiamus multitudinem
+mi[~C]litiae coe[~G]lestis lau[~D]dantium [~G]Deum,
+Mariam et [~D]Joseph [~G]et In[~D]fantem
+pos[~G]itum in [~D]praesepi[~G]o.
 
 ## Gloria
-[G]Gloria, [D]Gloria in ex[Am]celsis [D]Deo.
-[G]Gloria, [D]Gloria et in [G]terra [D]pax homi[A]nibus.
-[Am]Bonae volun[D]tatis, et in [G]terra pax.
-[C]Transeamus et vi[Am]deamus [D]quod [C]fac[D]tum [G]est.
+[~G]Gloria, Gloria in ex[~D]celsis [~G]Deo.
+[~G]Gloria, Gloria et in terra [~D]pax homi[~G]nibus.
+[~C]Bonae volun[~D]tatis, et in [~G]terra pax.
+[~G]Transeamus et [~C]videamus [~G]quod [~D]factum [~G]est.
 ```
