@@ -35,7 +35,7 @@ LINKS = [
     ("Feliz Navidad", "José Feliciano (1970)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/feliz-navidad-chords-442344"),
     ("Lametta", "Erdmöbel & Maren Eggert (2015)", "https://chordify.net/de/chords/erdmobel-maren-eggert-songs/lametta-chords", "Key D · Verse: D C D F#m Bm D G F# Em Bm Em A G Em A · Turn: F# Bm G A · Bridge: C Am F G F G · Ending: D Bm G D Em A G E A F# Bm G A"),
     ("Last Christmas", "Wham! (1984)", "https://tabs.ultimate-guitar.com/tab/wham/last-christmas-chords-281345", "Key C · whole song: C Am Dm G (repeat) · original recording in D: D Bm Em A"),
-    ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/baby-its-cold-outside-chords-1427909"),
+    ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/baby-its-cold-outside-chords-1427909", "Key C · Intro: C Am Dm G | C Eb Ab G · Verse A: C C/G C C/G Dm Dm/G Dm Dm/G C C/G C Gm C7 · Verse B: F F/C F F/C D/F# D G C A Dm G · Refrain: C C/G A D G7 C"),
 ]
 
 CHORD = re.compile(r"\[(~?)([^\]]+)\]")
