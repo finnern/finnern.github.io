@@ -33,9 +33,8 @@ LINKS = [
     ("The Little Drummer Boy", "Katherine K. Davis (1941)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/little-drummer-boy-chords-1196962"),
     ("Der kleine Trommler", "deutsche Fassung, Heintje", "https://www.guitartabsexplorer.com/heintje/der-kleine-trommler-chords"),
     ("Feliz Navidad", "José Feliciano (1970)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/feliz-navidad-chords-442344"),
-    ("Feliz Navidad (deutsch)", "Chorfassung „Ein fröhliches Fest“, Arrangement: Peter Schnur", "https://www.peter-schnur.de"),
-    ("Lametta", "Erdmöbel & Maren Eggert (2015)", "https://chordify.net/de/chords/erdmobel-maren-eggert-songs/lametta-chords"),
-    ("Last Christmas", "Wham! (1984)", "https://tabs.ultimate-guitar.com/tab/wham/last-christmas-chords-281345"),
+    ("Lametta", "Erdmöbel & Maren Eggert (2015)", "https://chordify.net/de/chords/erdmobel-maren-eggert-songs/lametta-chords", "Key D · Verse: D C D F#m Bm D G F# Em Bm Em A G Em A · Turn: F# Bm G A · Bridge: C Am F G F G · Ending: D Bm G D Em A G E A F# Bm G A"),
+    ("Last Christmas", "Wham! (1984)", "https://tabs.ultimate-guitar.com/tab/wham/last-christmas-chords-281345", "Key C · whole song: C Am Dm G (repeat) · original recording in D: D Bm Em A"),
     ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/baby-its-cold-outside-chords-1427909"),
 ]
 
@@ -218,7 +217,8 @@ for slug in OPTIONAL:
     toc.append(f'<li class="opt"><a href="#{slug}"><span class="tn">+</span><span class="tt">{E(s["title"])}</span><span class="tnote">optional</span></a></li>')
     sections.append(render_song(s, "+"))
 
-vortrag = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)} ↗</a> <em>{E(c)}</em></li>' for t, c, u in LINKS)
+vortrag = "".join(f'<li><a href="{E(x[2])}" target="_blank" rel="noopener">{E(x[0])} ↗</a> <em>{E(x[1])}</em>'
+                  + (f'<br><span class="linkchords">{E(x[3])}</span>' if len(x) > 3 else '') + '</li>' for x in LINKS)
 
 tpl = (pathlib.Path(__file__).parent / "template.html").read_text(encoding="utf-8")
 page = (tpl.replace("{{EVENT}}", E(EVENT))
