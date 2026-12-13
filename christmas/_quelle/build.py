@@ -18,11 +18,14 @@ SETLIST = [
     ("fum-fum-fum", None),
     ("o-come-o-come-emmanuel", None),
     ("lo-how-a-rose", None),
+    ("maria-durch-ein-dornwald-ging", None),
     ("kommet-ihr-hirten", None),
     ("transeamus", None),
+    ("gaudete", None),
     ("oh-tannenbaum", None),
     ("jingle-bells", None),
     ("god-rest-ye-merry-gentlemen", None),
+    ("i-saw-three-ships", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
