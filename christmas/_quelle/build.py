@@ -34,7 +34,7 @@ LINKS = [
     ("Der kleine Trommler", "deutsche Fassung, Heintje", "https://www.guitartabsexplorer.com/heintje/der-kleine-trommler-chords"),
     ("Feliz Navidad", "José Feliciano (1970)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/feliz-navidad-chords-442344"),
     ("Feliz Navidad (deutsch)", "Chorfassung „Ein fröhliches Fest“, Arrangement: Peter Schnur", "https://www.peter-schnur.de"),
-    ("Lametta", "Erdmöbel & Maren Eggert (2015)", "https://chordify.net/chords/erdmobel-und-maren-eggert-lametta-erdmoebeltv"),
+    ("Lametta", "Erdmöbel & Maren Eggert (2015)", "https://chordify.net/de/chords/erdmobel-maren-eggert-songs/lametta-chords"),
     ("Last Christmas", "Wham! (1984)", "https://tabs.ultimate-guitar.com/tab/wham/last-christmas-chords-281345"),
     ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/baby-its-cold-outside-chords-1427909"),
 ]
