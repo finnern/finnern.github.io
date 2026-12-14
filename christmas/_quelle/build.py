@@ -6,7 +6,7 @@ import html, re, sys, pathlib
 SRC = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(sys.argv[2])
 
-EVENT = "A mixed German/English songbook · Gemischtes Liederbuch Deutsch/Englisch"
+EVENT = "Weihnachtslieder & Christmas Songs zum Mitsingen und Mitspielen"
 
 SETLIST = [
     ("we-wish-you-a-merry-christmas", None),
@@ -32,7 +32,7 @@ OPTIONAL = []
 LINKS = [
     ("The Little Drummer Boy", "Katherine K. Davis (1941)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/little-drummer-boy-chords-1196962"),
     ("Der kleine Trommler", "deutsche Fassung, Heintje", "https://www.guitartabsexplorer.com/heintje/der-kleine-trommler-chords"),
-    ("Feliz Navidad", "José Feliciano (1970)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/feliz-navidad-chords-442344"),
+    ("Feliz Navidad", "José Feliciano (1970)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/feliz-navidad-chords-442344", "Key G · Intro: G C D G (2×) · Verse: C D G (repeat) · Chorus: D G Em C D7 G (2×)"),
     ("Lametta", "Erdmöbel & Maren Eggert (2015)", "https://chordify.net/de/chords/erdmobel-maren-eggert-songs/lametta-chords", "Key D · Verse: D C D F#m Bm D G F# Em Bm Em A G Em A · Turn: F# Bm G A · Bridge: C Am F G F G · Ending: D Bm G D Em A G E A F# Bm G A"),
     ("Last Christmas", "Wham! (1984)", "https://tabs.ultimate-guitar.com/tab/wham/last-christmas-chords-281345", "Key C · whole song: C Am Dm G (repeat) · original recording in D: D Bm Em A"),
     ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/baby-its-cold-outside-chords-1427909", "Key C · Intro: C Am Dm G | C Eb Ab G · Verse A: C C/G C C/G Dm Dm/G Dm Dm/G C C/G C Gm C7 · Verse B: F F/C F F/C D/F# D G C A Dm G · Refrain: C C/G A D G7 C"),

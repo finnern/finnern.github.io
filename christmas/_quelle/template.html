@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Christmas Songs Sing- and Play-Along</title>
-<meta name="description" content="A mixed German/English Christmas songbook to sing and play along, with lyrics and guitar chords.">
+<title>Merry Weihnacht</title>
+<meta name="description" content="Weihnachtslieder &amp; Christmas Songs zum Mitsingen und Mitspielen – a German/English songbook with lyrics and guitar chords.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://finnern.com/christmas/">
-<meta property="og:title" content="Christmas Songs Sing- and Play-Along">
-<meta property="og:description" content="A mixed German/English Christmas songbook to sing and play along, with lyrics and guitar chords.">
+<meta property="og:title" content="Merry Weihnacht">
+<meta property="og:description" content="Weihnachtslieder &amp; Christmas Songs zum Mitsingen und Mitspielen – a German/English songbook with lyrics and guitar chords.">
 <meta property="og:image" content="https://finnern.com/christmas/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -154,6 +154,14 @@ body.show-chords .progs { display: grid; gap: .45rem }
 .more ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem }
 .more li span { font-family: var(--f-lyric); font-weight: 600; font-size: 1.05rem }
 .more li em { color: var(--muted); font-size: .9rem }
+.intro { display: grid; gap: .6rem; margin-top: .4rem }
+.intro p { margin: 0 }
+.intro p[lang="en"] { color: var(--muted) }
+.intro .more-link a { font-size: .9rem; font-weight: 600; color: var(--accent); text-decoration: none }
+.why h2 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 .7rem }
+.why > div { display: grid; gap: .7rem }
+.why > div + div { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted) }
+.why p { margin: 0 }
 .about { margin-block: 2rem 2.5rem; padding-top: 1.2rem; border-top: 2px solid var(--ink); display: grid; gap: .7rem; color: var(--muted); font-size: .95rem }
 .about p { margin: 0 }
 .about strong { color: var(--ink) }
@@ -188,12 +196,18 @@ body { padding-bottom: 4.5rem }
 
 <main class="wrap">
   <header class="top">
-    <div class="eyebrow">Songbook</div>
-    <h1>Christmas Songs Sing- and Play-Along</h1>
+    <div class="eyebrow">Liederbuch · Songbook</div>
+    <h1>Merry Weihnacht</h1>
     <button class="qr" id="tQr" type="button" aria-pressed="false" aria-label="QR code for this songbook, tap to enlarge" title="Tap to enlarge"><img src="qr-christmas.png" width="80" height="80" alt="QR code for finnern.com/christmas"></button>
     <p class="when">{{EVENT}}</p>
     <img class="star" src="share.jpg" width="1200" height="630" alt="Illuminated star on a castle ruin at night">
   </header>
+
+  <section class="intro" aria-label="Merry Weihnacht">
+    <p lang="de">„Merry Weihnacht“ ist der Gruß, wenn zwei Sprachen am selben Tisch sitzen. Genau das ist dieses Liederbuch: deutsche und englische Weihnachtslieder nebeneinander, viele in beiden Sprachen. Jeder singt in seiner Sprache mit und findet dabei in die andere hinein.</p>
+    <p lang="en">“Merry Weihnacht” is the greeting when two languages share one table. That is what this songbook is: German and English Christmas songs side by side, many of them in both languages. Sing along in your own and find your way into the other.</p>
+    <p class="more-link"><a href="#warum">Warum Merry Weihnacht? · Why Merry Weihnacht? ↓</a></p>
+  </section>
 
   <section class="toc" id="ablauf" aria-labelledby="toch">
     <h2 id="toch">Songs</h2>
@@ -207,6 +221,22 @@ body { padding-bottom: 4.5rem }
   <section class="more" aria-labelledby="moreh">
     <h2 id="moreh">More songs: lyrics &amp; chords (external links)</h2>
     <ul>{{VORTRAG}}</ul>
+  </section>
+
+  <section class="why" id="warum" aria-labelledby="whyh">
+    <h2 id="whyh">Warum „Merry Weihnacht“? · Why “Merry Weihnacht”?</h2>
+    <div lang="de">
+      <p>„Merry Weihnacht“ ist halb Englisch, halb Deutsch, und es ist als Gruß gemeint. Man hört ihn dort, wo Familien und Freundeskreise in zwei Sprachen zu Hause sind: ein „Merry Christmas“, das unterwegs zur „Weihnacht“ wird.</p>
+      <p>Die Lieder machen es genauso. Viele sind längst über Sprachgrenzen gewandert. Aus „Stille Nacht“, 1818 in Oberndorf bei Salzburg zum ersten Mal gesungen, wurde „Silent Night“. Aus „O Tannenbaum“ wurde „O Christmas Tree“, aus „Es ist ein Ros entsprungen“ „Lo, How a Rose E’er Blooming“. „Transeamus“ kommt aus dem Lateinischen, „Fum, Fum, Fum“ aus Katalonien. Für „Weihnacht will es wieder werden“ und „Kommet, ihr Hirten“ entstehen hier gerade neue englische Fassungen.</p>
+      <p>Darum stehen beide Sprachen nebeneinander. Wer auf Deutsch anfängt, kann auf Englisch weitersingen, und umgekehrt. Am Ende singen alle dasselbe Lied.</p>
+      <p>Gib das Liederbuch gern weiter: Den QR-Code oben antippen, um ihn zu vergrößern, oder einfach <strong>finnern.com/weihnacht</strong> weitersagen.</p>
+    </div>
+    <div lang="en">
+      <p>“Merry Weihnacht” is half English, half German, and it is meant as a greeting. You hear it wherever families and circles of friends live in two languages: a “Merry Christmas” that turns into “Weihnacht” along the way.</p>
+      <p>The songs do the same. Many crossed language borders long ago. “Stille Nacht”, first sung in 1818 in Oberndorf near Salzburg, became “Silent Night”. “O Tannenbaum” became “O Christmas Tree”, “Es ist ein Ros entsprungen” became “Lo, How a Rose E’er Blooming”. “Transeamus” comes from Latin, “Fum, Fum, Fum” from Catalonia. And new English versions of “Weihnacht will es wieder werden” and “Kommet, ihr Hirten” are taking shape right here.</p>
+      <p>That is why both languages stand side by side. Start in German and carry on in English, or the other way round. In the end everyone sings the same song.</p>
+      <p>Please pass the songbook on: tap the QR code at the top to enlarge it, or just share <strong>finnern.com/christmas</strong>.</p>
+    </div>
   </section>
 
   <footer class="about">
