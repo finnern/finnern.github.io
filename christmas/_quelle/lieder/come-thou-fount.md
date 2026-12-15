@@ -5,32 +5,32 @@ Hinweis: Chords are a first draft, please check by playing.
 
 ```
 1.
-[G]Come, thou Fount of [C]every [G]blessing,
-tune my heart to [D]sing thy [G]grace;
-streams of mercy, [C]never [G]ceasing,
-call for songs of [D]loudest [G]praise.
-[G]Teach me some me[D]lodious [Em]sonnet,
-[C]sung by flaming [D]tongues above.
-[G]Praise the mount! I'm [C]fixed up[G]on it,
-mount of thy re[D]deeming [G]love.
+[G]Come, thou Fount of every [D]blessing,
+tune my [C]heart to [D]sing thy [G]grace;
+streams of mercy, never [D]ceasing,
+call for [C]songs of [D]loudest [G]praise.
+[G]Teach me some me[Em]lodious [Em]sonnet,
+sung by [C]flaming [D]tongues [G]above.
+[G]Praise the mount! I'm fixed up[D]on it,
+mount of [C]thy re[D]deeming [G]love.
 
 2.
-[G]Here I raise my [C]Eben[G]ezer;
-hither by thy [D]help I'm [G]come;
-and I hope, by [C]thy good [G]pleasure,
-safely to ar[D]rive at [G]home.
-[G]Jesus sought me [D]when a [Em]stranger,
-[C]wandering from the [D]fold of God;
-[G]he, to rescue [C]me from [G]danger,
-interposed his [D]precious [G]blood.
+[G]Here I raise my Eben[D]ezer;
+hither [C]by thy [D]help I'm [G]come;
+and I hope, by thy good [D]pleasure,
+safely [C]to ar[D]rive at [G]home.
+[G]Jesus sought me [Em]when a [Em]stranger,
+wandering [C]from the [D]fold of [G]God;
+[G]he, to rescue me from [D]danger,
+inter[C]posed his [D]precious [G]blood.
 
 3.
-[G]O to grace how [C]great a [G]debtor
-daily I'm con[D]strained to [G]be!
-Let thy goodness, [C]like a [G]fetter,
-bind my wandering [D]heart to [G]thee.
-[G]Prone to wander, [D]Lord, I [Em]feel it,
-[C]prone to leave the [D]God I love;
-[G]here's my heart, O [C]take and [G]seal it,
-seal it for thy [D]courts a[G]bove.
+[G]O to grace how great a [D]debtor
+daily [C]I'm con[D]strained to [G]be!
+Let thy goodness, like a [D]fetter,
+bind my [C]wandering [D]heart to [G]thee.
+[G]Prone to wander, [Em]Lord, I [Em]feel it,
+prone to [C]leave the [D]God I [G]love;
+[G]here's my heart, O take and [D]seal it,
+seal it [C]for thy [D]courts a[G]bove.
 ```
