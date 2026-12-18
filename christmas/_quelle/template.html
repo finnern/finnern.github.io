@@ -80,6 +80,7 @@ h1 { font-family: var(--f-lyric); font-weight: 800; font-size: clamp(2.2rem, 9vw
 .btn.sm { padding-inline: .6rem }
 
 /* Ablauf */
+.toc, .more, #warum { scroll-margin-top: calc(var(--barh, 3.4rem) + env(safe-area-inset-top, 0px) + .6rem) }
 .toc h2, .more h2 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 .5rem }
 .toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
 .toc li { border-bottom: 1px solid var(--line) }
@@ -90,7 +91,7 @@ h1 { font-family: var(--f-lyric); font-weight: 800; font-size: clamp(2.2rem, 9vw
 .toc .tnote { margin-left: auto; font-size: .8rem; color: var(--muted); white-space: nowrap }
 
 /* Lieder */
-.song { padding-block: 1.6rem .6rem; border-top: 2px solid var(--ink); margin-top: 1.6rem; scroll-margin-top: 4rem; display: grid; gap: .9rem }
+.song { padding-block: 1.6rem .6rem; border-top: 2px solid var(--ink); margin-top: 1.6rem; scroll-margin-top: calc(var(--barh, 3.4rem) + env(safe-area-inset-top, 0px) + .6rem); display: grid; gap: .9rem }
 .sh { display: flex; gap: .8rem; align-items: flex-start }
 .nr { font-family: var(--f-lyric); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--accent); min-width: 1.6rem }
 .sht { display: grid; gap: .3rem; min-width: 0 }
@@ -257,6 +258,13 @@ body { padding-bottom: 4.5rem }
   var body = document.body, root = document.documentElement;
   function get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }
   function set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }
+
+  // Sprungziele (#ablauf, Lieder) genau unter der festen Leiste anhalten, auch wenn sie umbricht.
+  var bar = document.querySelector(".bar");
+  function barH() { root.style.setProperty("--barh", bar.offsetHeight + "px") }
+  barH();
+  if (window.ResizeObserver) new ResizeObserver(barH).observe(bar); else addEventListener("resize", barH);
+  if (location.hash) { var tgt = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (tgt) addEventListener("load", function () { tgt.scrollIntoView() }) }
 
   var tChords = document.getElementById("tChords");
   function applyChords(on) { body.classList.toggle("show-chords", on); tChords.setAttribute("aria-pressed", on ? "true" : "false"); }
