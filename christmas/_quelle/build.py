@@ -27,6 +27,7 @@ SETLIST = [
     ("god-rest-ye-merry-gentlemen", None),
     ("i-saw-three-ships", None),
     ("come-thou-fount", None),
+    ("o-holy-night", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
@@ -102,6 +103,17 @@ def render_body(song):
             cur.append(l.rstrip())
     if cur:
         blocks.append(cur)
+    # Refrain ausschreiben: ein Block nur mit „(Refrain)“ wiederholt den zuletzt definierten Refrain,
+    # damit man beim Singen nicht zurückscrollen muss.
+    refrain, expanded = None, []
+    for b in blocks:
+        s0 = b[0].strip()
+        if "[" not in s0 and s0.endswith(":") and s0[:-1].strip().lower() == "refrain":
+            refrain = b
+        if refrain and len(b) == 1 and b[0].strip().lower() == "(refrain)":
+            b = refrain
+        expanded.append(b)
+    blocks = expanded
     html_out = []
     for b in blocks:
         num, lab, lines = None, None, []
