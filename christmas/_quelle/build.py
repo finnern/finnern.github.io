@@ -37,6 +37,7 @@ LINKS = [
     ("Feliz Navidad", "José Feliciano (1970)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/feliz-navidad-chords-442344", "Key G · Intro: G C D G (2×) · Verse: C D G (repeat) · Chorus: D G Em C D7 G (2×)"),
     ("Lametta", "Erdmöbel & Maren Eggert (2015)", "https://chordify.net/de/chords/erdmobel-maren-eggert-songs/lametta-chords", "Key D · Verse: D C D F#m Bm D G F# Em Bm Em A G Em A · Turn: F# Bm G A · Bridge: C Am F G F G · Ending: D Bm G D Em A G E A F# Bm G A"),
     ("Last Christmas", "Wham! (1984)", "https://tabs.ultimate-guitar.com/tab/wham/last-christmas-chords-281345", "Key C · whole song: C Am Dm G (repeat) · original recording in D: D Bm Em A"),
+    ("Fairytale of New York", "The Pogues feat. Kirsty MacColl (1987)", "https://tabs.ultimate-guitar.com/tab/the-pogues/fairytale-of-new-york-chords-899715", "Capo 2, shapes in C · Piano verses: C F C G · Up-tempo: C G Am F C G C · Chorus: F C Am F C G · C F G C"),
     ("Baby, It's Cold Outside", "Frank Loesser (1944)", "https://tabs.ultimate-guitar.com/tab/misc-christmas/baby-its-cold-outside-chords-1427909", "Key C · Intro: C Am Dm G | C Eb Ab G · Verse A: C C/G C C/G Dm Dm/G Dm Dm/G C C/G C Gm C7 · Verse B: F F/C F F/C D/F# D G C A Dm G · Refrain: C C/G A D G7 C"),
 ]
 

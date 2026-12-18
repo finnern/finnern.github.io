@@ -10,8 +10,8 @@ O'er the fields we [G7]go,
 laughing all the [C]way.
 Bells on bobtail ring,
 making spirits [F]bright,
-what fun it is to [C]ride and sing
-a [G7]sleighing song to[C]night! Oh!
+what fun it [C]is to ride and sing
+a [G7]sleighing song to[C]night! [G7]Oh!
 
 Refrain:
 [C]Jingle bells, jingle bells,
