@@ -1,6 +1,6 @@
 # Baut das Liederbuch „Christmas Songs Sing- and Play-Along“ (eine HTML-Seite) aus den Lied-Dateien in lieder/*.md.
 # Schreibt ein vollständiges HTML-Dokument (template.html enthält doctype, head usw.).
-# Aufruf (im Ordner christmas/): python3 _quelle/build.py _quelle/lieder index.html
+# Aufruf (im Ordner weihnacht/): python3 _quelle/build.py _quelle/lieder index.html
 import html, re, sys, pathlib
 
 SRC = pathlib.Path(sys.argv[1])

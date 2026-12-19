@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Lokale Live-Vorschau des Liederbuchs.
 
-Im Ordner christmas/ starten:   python3 _quelle/vorschau.py
-Dann http://localhost:8768/christmas/ öffnen. Bei jedem Speichern in _quelle/lieder/
+Im Ordner weihnacht/ starten:   python3 _quelle/vorschau.py
+Dann http://localhost:8768/weihnacht/ öffnen. Bei jedem Speichern in _quelle/lieder/
 (oder an build.py / template.html) wird index.html neu gebaut und der Browser
 lädt sich selbst neu. Online geht dabei nichts: dafür weiterhin commit + push.
 """
@@ -13,7 +13,7 @@ import sys
 import threading
 import time
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent  # christmas/ (Schriften liegen in ../friedenslieder/fonts)
+ROOT = pathlib.Path(__file__).resolve().parent.parent  # weihnacht/ (Schriften liegen in ../friedenslieder/fonts)
 QUELLE = ROOT / "_quelle"
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8768
 
@@ -79,8 +79,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if pfad == "/__version":
             return self.antwort(str(version).encode(), "text/plain")
         if pfad == "/":
-            self.send_response(302); self.send_header("Location", "/christmas/"); self.end_headers(); return
-        if pfad in ("/christmas/", "/christmas/index.html"):
+            self.send_response(302); self.send_header("Location", "/weihnacht/"); self.end_headers(); return
+        if pfad in ("/weihnacht/", "/weihnacht/index.html"):
             html = (ROOT / "index.html").read_bytes()
             if fehler:
                 box = ('<pre style="position:fixed;top:0;left:0;right:0;z-index:99;margin:0;padding:1rem;'
@@ -102,5 +102,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     bauen()
     threading.Thread(target=beobachten, daemon=True).start()
-    print(f"Vorschau: http://localhost:{PORT}/christmas/   (beenden mit Ctrl+C)", flush=True)
+    print(f"Vorschau: http://localhost:{PORT}/weihnacht/   (beenden mit Ctrl+C)", flush=True)
     http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
