@@ -143,6 +143,12 @@ body.show-chords .crow { display: flex }
 .chords-only { display: none }
 body.show-chords .chords-only { display: revert }
 body.show-chords .tag.chords-only { display: inline-block }
+.tp { display: none; align-items: center; gap: .25rem }
+body.show-chords .tp { display: inline-flex }
+.tp .tag.key { color: var(--accent); border-color: var(--accent) }
+.tpo { font-weight: 600; margin-left: .25em }
+.tpb { font: inherit; font-weight: 800; font-size: .85rem; line-height: 1; min-width: 1.9rem; min-height: 1.9rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; cursor: pointer }
+.tpb[hidden] { display: none }
 .progs { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
 body.show-chords .progs { display: grid; gap: .45rem }
 .plabel { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
@@ -239,7 +245,7 @@ body { padding-bottom: 4.5rem }
 
 <section class="song" id="we-wish-you-a-merry-christmas">
   <header class="sh"><span class="nr">1</span><div class="sht"><h3>We Wish You a Merry Christmas</h3>
-  <p class="credit">Traditional (England)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key C</span></div></div></header>
+  <p class="credit">Traditional (England)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="C"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">C</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">We <b class="c">C</b>wish you a merry <b class="c">F</b>Christmas,</div><div class="l">we <b class="c">D7</b>wish you a merry <b class="c">G</b>Christmas,</div><div class="l">we <b class="c">E7</b>wish you a merry <b class="c">Am</b>Christmas</div><div class="l">and a <b class="c">Dm</b>happy <b class="c">G7</b>New <b class="c">C</b>Year!</div></div>
 <div class="st"><div class="lab">Refrain</div><div class="l">Good tidings we <b class="c">G</b>bring for <b class="c">Am</b>you <b class="c">G</b>and <b class="c">F</b>your <b class="c">C</b>kin;</div><div class="l"><b class="c">G</b>we <b class="c">C</b>wish you a merry <b class="c">G</b>Christmas</div><div class="l"><b class="c">Dm</b>and a <b class="c">G7</b>happy <b class="c">C</b>New Year!</div></div>
@@ -248,7 +254,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="o-come-all-ye-faithful">
   <header class="sh"><span class="nr">2</span><div class="sht"><h3>O Come, All Ye Faithful / Herbei, o ihr Gläubigen</h3>
-  <p class="credit">Text: John Francis Wade (1743), English: Frederick Oakeley (1841), German: Friedrich Heinrich Ranke (1823)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key D</span></div></div></header>
+  <p class="credit">Text: John Francis Wade (1743), English: Frederick Oakeley (1841), German: Friedrich Heinrich Ranke (1823)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="D"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">D</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><h4 class="grp">English</h4>
 <div class="st has-n"><span class="vn">1</span><div class="l">O <b class="c">D</b>come, all ye <b class="c">A</b>faithful,</div><div class="l"><b class="c">D</b>joyful and <b class="c">A</b>triumphant,</div><div class="l">O <b class="c">G</b>come ye, O <b class="c">A</b>come ye</div><div class="l">to <b class="c">E7</b>Beth<b class="c">A</b>lehem.</div><div class="l"><b class="c">D</b>Come and be<b class="c">G</b>hold Him,</div><div class="l"><b class="c">A</b>born the <b class="c">G</b>King of <b class="c">A</b>angels.</div></div>
@@ -267,7 +273,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="schneefloeckchen">
   <header class="sh"><span class="nr">3</span><div class="sht"><h3>Schneeflöckchen, Weißröckchen / Little Snowflake</h3>
-  <p class="credit">Text: Hedwig Haberkern (1869), melody: traditional, English: draft translation</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key C</span></div></div></header>
+  <p class="credit">Text: Hedwig Haberkern (1869), melody: traditional, English: draft translation</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="C"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">C</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><h4 class="grp">Deutsch</h4>
 <div class="st has-n"><span class="vn">1</span><div class="l">Schnee<b class="c">C</b>flöckchen, Weiß<b class="c">Dm</b>röckchen,</div><div class="l">da <b class="c">G7</b>kommst du ge<b class="c">C</b>schneit;</div><div class="l">du kommst aus den <b class="c">F</b>Wolken,</div><div class="l">dein <b class="c">G7</b>Weg ist so <b class="c">C</b>weit.</div></div>
@@ -280,7 +286,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="we-three-kings">
   <header class="sh"><span class="nr">4</span><div class="sht"><h3>We Three Kings of Orient Are</h3>
-  <p class="credit">John Henry Hopkins Jr. (1857)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key Em</span></div></div></header>
+  <p class="credit">John Henry Hopkins Jr. (1857)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="Em"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">Em</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">Em</b>We three kings of <b class="c">B7</b>Orient <b class="c">Em</b>are,</div><div class="l">bearing gifts we <b class="c">B7</b>traverse a<b class="c">Em</b>far,</div><div class="l"><b class="c">D</b>field and <b class="c">G</b>fountain, moor and mountain,</div><div class="l"><b class="c">Am</b>following <b class="c">Em</b>yon<b class="c">B</b>der <b class="c">Em</b>star.</div></div>
 <div class="st"><div class="lab">Refrain</div><div class="l"><b class="c">D</b>O <b class="c">G</b>star of wonder, <b class="c">Em</b>star <b class="c">C</b>of <b class="c">G</b>night,</div><div class="l">star with royal <b class="c">Em</b>beau<b class="c">C</b>ty <b class="c">G</b>bright,</div><div class="l"><b class="c">Em</b>westward <b class="c">D</b>lead<b class="c">G</b>ing, <b class="c">C</b>still <b class="c">G</b>pro<b class="c">Dsus</b>ceed<b class="c">D</b>ing,</div><div class="l"><b class="c">G</b>guide us to thy <b class="c">Em</b>per<b class="c">C</b>fect <b class="c">G</b>light.</div></div>
@@ -295,7 +301,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="weihnacht-will-es-wieder-werden">
   <header class="sh"><span class="nr">5</span><div class="sht"><h3>Weihnacht will es wieder werden / Christmas Wants to Come and Find Us</h3>
-  <p class="credit">Text: Liesel Franz, Musik: Karl-Heinz Weber-Müllenbach, English: draft translation</p><div class="tags"><span class="tag own">with permission</span><span class="tag key chords-only">Key C</span></div></div></header>
+  <p class="credit">Text: Liesel Franz, Musik: Karl-Heinz Weber-Müllenbach, English: draft translation</p><div class="tags"><span class="tag own">with permission</span><span class="tp" data-key="C"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">C</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <p class="ext"><a href="https://www.youtube.com/watch?v=Glws5bp2aXE" target="_blank" rel="noopener">Listen on YouTube ↗</a></p><div class="lyr"><h4 class="grp">Deutsch</h4>
 <div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">C</b>Weihnacht will es wieder werden,</div><div class="l"><b class="c">Am</b>auch für Herzen <b class="c">Em</b>voller Leid,</div><div class="l"><b class="c">F</b>Krieg und Schrecken <b class="c">C</b>auf der Erden,</div><div class="l"><b class="c">Dm</b>ei&#x27;ne ruh&#x27;lo se <b class="c">G</b>Zeit,</div><div class="l"><b class="c">C</b>ei&#x27;ne ruh&#x27;<b class="c">G</b>lo se <b class="c">C</b>Zeit.</div></div>
@@ -308,7 +314,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="stille-nacht">
   <header class="sh"><span class="nr">6</span><div class="sht"><h3>Stille Nacht / Silent Night</h3>
-  <p class="credit">Music: Franz Xaver Gruber, text: Joseph Mohr (1818), English: John Freeman Young</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key C</span></div></div></header>
+  <p class="credit">Music: Franz Xaver Gruber, text: Joseph Mohr (1818), English: John Freeman Young</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="C"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">C</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><h4 class="grp">Deutsch</h4>
 <div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">C</b>Stille Nacht, heilige Nacht!</div><div class="l"><b class="c">G7</b>Alles schläft, <b class="c">C</b>einsam wacht</div><div class="l"><b class="c">F</b>nur das traute, <b class="c">C</b>heilige Paar.</div><div class="l"><b class="c">F</b>Holder Knab&#x27; im <b class="c">C</b>lockigen Haar,</div><div class="l"><b class="c">G7</b>schlafe in himmlischer <b class="c">C</b>Ruh,</div><div class="l">schlafe in <b class="c">G7</b>himmlischer <b class="c">C</b>Ruh.</div></div>
@@ -320,7 +326,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="fum-fum-fum">
   <header class="sh"><span class="nr">7</span><div class="sht"><h3>Fum, Fum, Fum</h3>
-  <p class="credit">Traditional (Catalonia)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key Em</span></div></div></header>
+  <p class="credit">Traditional (Catalonia)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="Em"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">Em</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">Em</b>On December <b class="c">B7</b>five and twenty,</div><div class="l"><b class="c">Em</b>fum, <b class="c">B7</b>fum, <b class="c">Em</b>fum.</div><div class="l">On December <b class="c">B7</b>five and twenty,</div><div class="l"><b class="c">Em</b>fum, <b class="c">B7</b>fum, <b class="c">Em</b>fum.</div><div class="l">He is <b class="c">G</b>born for <b class="c">D7</b>love of <b class="c">G</b>us,</div><div class="l">the <b class="c">D7</b>Son of <b class="c">G</b>God, the <b class="c">D7</b>Son of <b class="c">G</b>God;</div><div class="l">He is <b class="c">Am</b>born of Vir<b class="c">B</b>gin Mary,</div><div class="l"><b class="c">Em</b>on this night so <b class="c">B7</b>cold and dreary,</div><div class="l"><b class="c">Em</b>fum, <b class="c">B7</b>fum, <b class="c">Em</b>fum.</div></div>
 <div class="st has-n"><span class="vn">2</span><div class="l"><b class="c">Em</b>Little birds out <b class="c">B7</b>in the wood,</div><div class="l">sing <b class="c">Em</b>fum, <b class="c">B7</b>fum, <b class="c">Em</b>fum.</div><div class="l">Little birds out <b class="c">B7</b>in the wood,</div><div class="l">sing <b class="c">Em</b>fum, <b class="c">B7</b>fum, <b class="c">Em</b>fum.</div><div class="l">All your <b class="c">G</b>fledglings <b class="c">D7</b>on the <b class="c">G</b>bough,</div><div class="l">O <b class="c">D7</b>leave them <b class="c">G</b>now, O <b class="c">D7</b>leave them <b class="c">G</b>now.</div><div class="l">Make a <b class="c">Am</b>soft and down<b class="c">B</b>y nest,</div><div class="l"><b class="c">Em</b>so the newborn <b class="c">B7</b>Babe may rest,</div><div class="l">sing <b class="c">Em</b>fum, <b class="c">B7</b>fum, <b class="c">Em</b>fum.</div></div>
@@ -328,7 +334,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="o-come-o-come-emmanuel">
   <header class="sh"><span class="nr">8</span><div class="sht"><h3>O Come, O Come, Emmanuel</h3>
-  <p class="credit">Latin hymn, English: John Mason Neale (1851)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key Em</span></div></div></header>
+  <p class="credit">Latin hymn, English: John Mason Neale (1851)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="Em"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">Em</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">O <b class="c">Em</b>come, O come, Em<b class="c">Am</b>man<b class="c">D</b>u<b class="c">G</b>el,</div><div class="l"><b class="c">D</b>and <b class="c">G</b>ransom <b class="c">C</b>captive <b class="c">D7</b>Is<b class="c">Bm</b>ra<b class="c">Em</b>el,</div><div class="l">that <b class="c">Am</b>mourns in lonely <b class="c">Em</b>ex<b class="c">A7</b>ile <b class="c">D</b>here,</div><div class="l"><b class="c">Em</b>un<b class="c">D</b>til the <b class="c">Bm</b>Son of <b class="c">Am</b>God <b class="c">D</b>ap<b class="c">G</b>pear.</div></div>
 <div class="st"><div class="lab">Refrain</div><div class="l">Re<b class="c">D</b>joice! Re<b class="c">Em</b>joice<b class="c">Bm</b>! <b class="c">G</b>Em<b class="c">Am</b>man<b class="c">D</b>u<b class="c">Em</b>el</div><div class="l"><b class="c">D</b>shall <b class="c">G</b>come to <b class="c">C</b>thee, O <b class="c">Am</b>Is<b class="c">Bm</b>ra<b class="c">Em</b>el!</div></div>
@@ -339,7 +345,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="lo-how-a-rose">
   <header class="sh"><span class="nr">9</span><div class="sht"><h3>Es ist ein Ros entsprungen / Lo, How a Rose E&#x27;er Blooming</h3>
-  <p class="credit">Speyer 1599, verses 3–5: Friedrich Layriz (1844), setting: Michael Praetorius (1609), English: Theodore Baker (1894)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key C</span></div></div></header>
+  <p class="credit">Speyer 1599, verses 3–5: Friedrich Layriz (1844), setting: Michael Praetorius (1609), English: Theodore Baker (1894)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="C"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">C</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><h4 class="grp">Deutsch</h4>
 <div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">C</b>Es ist ein <b class="c">F</b>Ros <b class="c">C</b>ent<b class="c">G</b>sprun<b class="c">Am</b>gen</div><div class="l"><b class="c">Dm</b>aus <b class="c">C</b>ei<b class="c">G</b>ner <b class="c">F</b>Wur<b class="c">G</b>zel <b class="c">C</b>zart.</div><div class="l"><b class="c">C</b>Wie uns die <b class="c">F</b>Al<b class="c">C</b>ten <b class="c">G</b>sun<b class="c">Am</b>gen,</div><div class="l"><b class="c">Dm</b>von <b class="c">C</b>Jes<b class="c">G</b>se <b class="c">F</b>kam <b class="c">G</b>die <b class="c">C</b>Art</div><div class="l">und <b class="c">Dm</b>hat <b class="c">G7</b>ein <b class="c">D7</b>Blümlein <b class="c">G</b>bracht</div><div class="l">mit<b class="c">C</b>ten im <b class="c">F</b>kal<b class="c">C</b>ten <b class="c">G</b>Win<b class="c">A</b>ter,</div><div class="l"><b class="c">Dm</b>wohl <b class="c">C</b>zu der <b class="c">F</b>hal<b class="c">G</b>ben <b class="c">C</b>Nacht.</div></div>
@@ -354,7 +360,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="maria-durch-ein-dornwald-ging">
   <header class="sh"><span class="nr">10</span><div class="sht"><h3>Maria durch ein Dornwald ging</h3>
-  <p class="credit">Traditional (Germany), first printed 1850</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key Am</span></div></div></header>
+  <p class="credit">Traditional (Germany), first printed 1850</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="Am"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">Am</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <p class="ext"><a href="https://open.spotify.com/track/0QGkQkF27nMlmpuxMyPJzh" target="_blank" rel="noopener">Listen on Spotify ↗</a></p><p class="hint chords-only">Chords are a first draft, please check by playing.</p><div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">Am</b>Maria durch ein <b class="c">G</b>Dornwald <b class="c">Am</b>ging,</div><div class="l"><b class="c">C</b>Ky<b class="c">G</b>ri<b class="c">Am</b>e e<b class="c">E</b>lei<b class="c">Am</b>son.</div><div class="l"><b class="c">Am</b>Maria durch ein <b class="c">G</b>Dornwald <b class="c">Am</b>ging,</div><div class="l">der <b class="c">C</b>hat in <b class="c">G</b>sieben <b class="c">Am</b>Jahrn kein <b class="c">Dm</b>Laub ge<b class="c">E</b>tra<b class="c">Am</b>gen.</div><div class="l"><b class="c">C</b>Jesus und Ma<b class="c">G</b>ri<b class="c">Am</b>a.</div></div>
 <div class="st has-n"><span class="vn">2</span><div class="l"><b class="c">Am</b>Was trug Maria <b class="c">G</b>unter ihrem <b class="c">Am</b>Herzen?</div><div class="l"><b class="c">C</b>Ky<b class="c">G</b>ri<b class="c">Am</b>e e<b class="c">E</b>lei<b class="c">Am</b>son.</div><div class="l"><b class="c">Am</b>Ein kleines Kindlein <b class="c">G</b>ohne <b class="c">Am</b>Schmerzen,</div><div class="l">das <b class="c">C</b>trug Ma<b class="c">G</b>ria <b class="c">Am</b>unter <b class="c">Dm</b>ihrem <b class="c">E</b>Her<b class="c">Am</b>zen.</div><div class="l"><b class="c">C</b>Jesus und Ma<b class="c">G</b>ri<b class="c">Am</b>a.</div></div>
@@ -362,7 +368,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="kommet-ihr-hirten">
   <header class="sh"><span class="nr">11</span><div class="sht"><h3>Kommet, ihr Hirten / Come, All You Shepherds</h3>
-  <p class="credit">Text: Carl Riedel (1870), melody: traditional (Bohemia), English: draft translation</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key G</span></div></div></header>
+  <p class="credit">Text: Carl Riedel (1870), melody: traditional (Bohemia), English: draft translation</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="G"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">G</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><h4 class="grp">Deutsch</h4>
 <div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">G</b>Kommet, <b class="c">C</b>ihr <b class="c">G</b>Hirten, <b class="c">C</b>ihr <b class="c">G</b>Männer <b class="c">D</b>und <b class="c">G</b>Fraun,</div><div class="l"><b class="c">G</b>kommet, <b class="c">C</b>das <b class="c">G</b>liebli<b class="c">C</b>che <b class="c">G</b>Kindlein <b class="c">D</b>zu <b class="c">G</b>schaun,</div><div class="l">Christus, der Herr, ist heute ge<b class="c">D7</b>boren,</div><div class="l"><b class="c">G</b>den Gott zum Heiland euch hat er<b class="c">D7</b>koren.</div><div class="l"><b class="c">G</b>Fürchtet <b class="c">D7</b>euch <b class="c">G</b>nicht!</div></div>
@@ -375,7 +381,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="transeamus">
   <header class="sh"><span class="nr">12</span><div class="sht"><h3>Transeamus usque Bethlehem</h3>
-  <p class="credit">Joseph Ignaz Schnabel (c. 1800), Latin text after Luke 2</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key G</span></div></div></header>
+  <p class="credit">Joseph Ignaz Schnabel (c. 1800), Latin text after Luke 2</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="G"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">G</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <p class="ext"><a href="https://www.youtube.com/watch?v=YNMLcuWhzmo" target="_blank" rel="noopener">Listen on YouTube ↗</a></p><p class="hint chords-only">Verse 1 chords checked by playing; chords in verse 2 and the Gloria not finalized yet. Please check. Will be updated soon.</p><div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">G</b>Transeamus usque Bethlehem</div><div class="l">et <b class="c">C</b>videamus hoc <b class="c">G</b>verbum <b class="c">D</b>quod factum <b class="c">G</b>est.</div><div class="l">|: Mariam et <b class="c">D</b>Joseph <b class="c">G</b>et In<b class="c">D</b>fantem</div><div class="l"><b class="c">C</b>positum in <b class="c">G</b>prae<b class="c">D</b>sepi<b class="c">G</b>o. :|</div></div>
 <div class="st has-n"><span class="vn">2</span><div class="l"><b class="c">G</b>Transeamus, audiamus multitudinem</div><div class="l">mi<b class="c">C</b>litiae coe<b class="c">G</b>lestis lau<b class="c">D</b>dantium <b class="c">G</b>Deum,</div><div class="l">|: Mariam et <b class="c">D</b>Joseph <b class="c">G</b>et In<b class="c">D</b>fantem</div><div class="l"><b class="c">C</b>positum in <b class="c">G</b>prae<b class="c">D</b>sepi<b class="c">G</b>o. :|</div></div>
@@ -385,7 +391,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="gaudete">
   <header class="sh"><span class="nr">13</span><div class="sht"><h3>Gaudete</h3>
-  <p class="credit">Piae Cantiones (Finland, 1582), Latin</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key Em</span></div></div></header>
+  <p class="credit">Piae Cantiones (Finland, 1582), Latin</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="Em"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">Em</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <p class="ext"><a href="https://open.spotify.com/track/0jrbI4DO0XYwSSeGhfd6FJ" target="_blank" rel="noopener">Listen on Spotify ↗</a></p><p class="hint chords-only">Chords are a first draft, please check by playing.</p><div class="lyr"><div class="st"><div class="lab">Refrain</div><div class="l"><b class="c">Em</b>Gaudete, gaudete! <b class="c">D</b>Christus est <b class="c">Em</b>natus</div><div class="l">ex Maria <b class="c">D</b>virgine, <b class="c">Em</b>gaudete!</div></div>
 <div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">Em</b>Tempus adest <b class="c">D</b>gratiae,</div><div class="l"><b class="c">Em</b>hoc quod opta<b class="c">D</b>bamus;</div><div class="l"><b class="c">G</b>carmina <b class="c">D</b>laetitiae</div><div class="l"><b class="c">Em</b>devote <b class="c">D</b>redda<b class="c">Em</b>mus.</div></div>
@@ -399,7 +405,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="oh-tannenbaum">
   <header class="sh"><span class="nr">14</span><div class="sht"><h3>O Tannenbaum / O Christmas Tree</h3>
-  <p class="credit">Traditional (Germany), text: Ernst Anschütz (1824)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key C</span></div></div></header>
+  <p class="credit">Traditional (Germany), text: Ernst Anschütz (1824)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="C"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">C</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><h4 class="grp">Deutsch</h4>
 <div class="st has-n"><span class="vn">1</span><div class="l">O <b class="c">C</b>Tannenbaum, <b class="c">G</b>o <b class="c">C</b>Tannenbaum,</div><div class="l">wie <b class="c">G</b>grün sind deine <b class="c">C</b>Blätter!</div><div class="l">Du grünst nicht <b class="c">F</b>nur zur <b class="c">G</b>Sommerzeit,</div><div class="l">nein, auch im Winter, <b class="c">C</b>wenn es schneit.</div><div class="l">O <b class="c">C</b>Tannenbaum, <b class="c">G</b>o <b class="c">C</b>Tannenbaum</div><div class="l">wie <b class="c">G</b>grün sind deine <b class="c">C</b>Blätter!</div></div>
@@ -411,14 +417,14 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="jingle-bells">
   <header class="sh"><span class="nr">15</span><div class="sht"><h3>Jingle Bells</h3>
-  <p class="credit">James Lord Pierpont (1857)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key C</span></div></div></header>
+  <p class="credit">James Lord Pierpont (1857)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="C"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">C</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">C</b>Dashing through the snow</div><div class="l">in a one-horse open <b class="c">F</b>sleigh,</div><div class="l">O&#x27;er the fields we <b class="c">G7</b>go,</div><div class="l">laughing all the <b class="c">C</b>way.</div><div class="l">Bells on bobtail ring,</div><div class="l">making spirits <b class="c">F</b>bright,</div><div class="l">what fun it <b class="c">C</b>is to ride and sing</div><div class="l">a <b class="c">G7</b>sleighing song to<b class="c">C</b>night! <b class="c">G7</b>Oh!</div></div>
 <div class="st"><div class="lab">Refrain</div><div class="l"><b class="c">C</b>Jingle bells, jingle bells,</div><div class="l">jingle all the way,</div><div class="l"><b class="c">F</b>oh what fun it <b class="c">C</b>is to ride</div><div class="l">in a <b class="c">D7</b>one-horse open <b class="c">G</b>sleigh, <b class="c">G7</b>hey!</div><div class="l"><b class="c">C</b>Jingle bells, jingle bells,</div><div class="l">jingle all the way,</div><div class="l"><b class="c">F</b>oh what fun it <b class="c">C</b>is to ride</div><div class="l">in a <b class="c">G7</b>one-horse open <b class="c">C</b>sleigh.</div></div></div>
 </section>
 <section class="song" id="god-rest-ye-merry-gentlemen">
   <header class="sh"><span class="nr">16</span><div class="sht"><h3>God Rest Ye Merry, Gentlemen</h3>
-  <p class="credit">Traditional (England)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key Em</span></div></div></header>
+  <p class="credit">Traditional (England)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="Em"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">Em</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">God <b class="c">Em</b>rest ye merry, gentlemen,</div><div class="l">let <b class="c">C</b>nothing you dis<b class="c">B7</b>may,</div><div class="l">re<b class="c">Em</b>member, Christ our Saviour</div><div class="l">was <b class="c">C</b>born on Christmas <b class="c">B7</b>day,</div><div class="l">to <b class="c">Am</b>save us all from <b class="c">G</b>Satan&#x27;s <b class="c">B7</b>pow&#x27;r</div><div class="l">when <b class="c">Em</b>we were gone a<b class="c">D7</b>stray.</div></div>
 <div class="st"><div class="lab">Refrain</div><div class="l">O <b class="c">G</b>tidings of <b class="c">B7</b>comfort and joy,</div><div class="l"><b class="c">Em</b>comfort and <b class="c">D7</b>joy,</div><div class="l">O <b class="c">G</b>tidings of <b class="c">B7</b>comfort and <b class="c">Em</b>joy.</div></div>
@@ -431,7 +437,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="i-saw-three-ships">
   <header class="sh"><span class="nr">17</span><div class="sht"><h3>I Saw Three Ships</h3>
-  <p class="credit">Traditional (England)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key G</span></div></div></header>
+  <p class="credit">Traditional (England)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="G"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">G</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <p class="ext"><a href="https://open.spotify.com/track/6HwZ5QhIsaR23NvQ0QW2l3" target="_blank" rel="noopener">Listen on Spotify ↗</a></p><p class="hint chords-only">Chords are a first draft, please check by playing.</p><div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">I <b class="c">G</b>saw three ships come sailing <b class="c">D</b>in,</div><div class="l">on <b class="c">G</b>Christmas Day, on <b class="c">D</b>Christmas Day;</div><div class="l">I <b class="c">G</b>saw three ships come sailing <b class="c">C</b>in</div><div class="l">on <b class="c">D</b>Christmas Day in the <b class="c">G</b>morning.</div></div>
 <div class="st has-n"><span class="vn">2</span><div class="l">And <b class="c">G</b>what was in those ships all <b class="c">D</b>three,</div><div class="l">on <b class="c">G</b>Christmas Day, on <b class="c">D</b>Christmas Day?</div><div class="l">And <b class="c">G</b>what was in those ships all <b class="c">C</b>three</div><div class="l">on <b class="c">D</b>Christmas Day in the <b class="c">G</b>morning?</div></div>
@@ -442,7 +448,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="come-thou-fount">
   <header class="sh"><span class="nr">18</span><div class="sht"><h3>Come, Thou Fount of Every Blessing</h3>
-  <p class="credit">Robert Robinson (1758) · tune Nettleton (1813)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key G</span></div></div></header>
+  <p class="credit">Robert Robinson (1758) · tune Nettleton (1813)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="G"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">G</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <p class="hint chords-only">Chords are a first draft, please check by playing.</p><div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l"><b class="c">G</b>Come, thou Fount of every <b class="c">D</b>blessing,</div><div class="l">tune my <b class="c">C</b>heart to <b class="c">D</b>sing thy <b class="c">G</b>grace;</div><div class="l">streams of mercy, never <b class="c">D</b>ceasing,</div><div class="l">call for <b class="c">C</b>songs of <b class="c">D</b>loudest <b class="c">G</b>praise.</div><div class="l"><b class="c">G</b>Teach me some me<b class="c">Em</b>lodious <b class="c">Em</b>sonnet,</div><div class="l">sung by <b class="c">C</b>flaming <b class="c">D</b>tongues <b class="c">G</b>above.</div><div class="l"><b class="c">G</b>Praise the mount! I&#x27;m fixed up<b class="c">D</b>on it,</div><div class="l">mount of <b class="c">C</b>thy re<b class="c">D</b>deeming <b class="c">G</b>love.</div></div>
 <div class="st has-n"><span class="vn">2</span><div class="l"><b class="c">G</b>Here I raise my Eben<b class="c">D</b>ezer;</div><div class="l">hither <b class="c">C</b>by thy <b class="c">D</b>help I&#x27;m <b class="c">G</b>come;</div><div class="l">and I hope, by thy good <b class="c">D</b>pleasure,</div><div class="l">safely <b class="c">C</b>to ar<b class="c">D</b>rive at <b class="c">G</b>home.</div><div class="l"><b class="c">G</b>Jesus sought me <b class="c">Em</b>when a <b class="c">Em</b>stranger,</div><div class="l">wandering <b class="c">C</b>from the <b class="c">D</b>fold of <b class="c">G</b>God;</div><div class="l"><b class="c">G</b>he, to rescue me from <b class="c">D</b>danger,</div><div class="l">inter<b class="c">C</b>posed his <b class="c">D</b>precious <b class="c">G</b>blood.</div></div>
@@ -450,7 +456,7 @@ body { padding-bottom: 4.5rem }
 </section>
 <section class="song" id="o-holy-night">
   <header class="sh"><span class="nr">19</span><div class="sht"><h3>O Holy Night</h3>
-  <p class="credit">Adolphe Adam (1847), words Placide Cappeau, English John Sullivan Dwight (1855)</p><div class="tags"><span class="tag free">public domain</span><span class="tag key chords-only">Key C</span></div></div></header>
+  <p class="credit">Adolphe Adam (1847), words Placide Cappeau, English John Sullivan Dwight (1855)</p><div class="tags"><span class="tag free">public domain</span><span class="tp" data-key="C"><button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button><span class="tag key">Key <b class="tpk">C</b><span class="tpo"></span></span><button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button><button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span></div></div></header>
   
   <p class="hint chords-only">Chords are a first draft, please check by playing.</p><div class="lyr"><div class="st has-n"><span class="vn">1</span><div class="l">O <b class="c">C</b>holy night, the <b class="c">F</b>stars are brightly <b class="c">C</b>shining,</div><div class="l">it is the night of our dear <b class="c">G7</b>Saviour&#x27;s <b class="c">C</b>birth.</div><div class="l"><b class="c">C</b>Long lay the world in <b class="c">F</b>sin and error <b class="c">C</b>pining,</div><div class="l">till he appeared and the <b class="c">G7</b>soul felt its <b class="c">C</b>worth.</div><div class="l">A <b class="c">G</b>thrill of hope, the weary world re<b class="c">C</b>joices,</div><div class="l">for <b class="c">G</b>yonder breaks a new and glorious <b class="c">C</b>morn.</div><div class="l"><b class="c">Am</b>Fall on your <b class="c">Em</b>knees, O <b class="c">Dm</b>hear the angel <b class="c">Am</b>voices!</div><div class="l">O <b class="c">C</b>night di<b class="c">G</b>vine, O <b class="c">F</b>night when <b class="c">C</b>Christ was <b class="c">G</b>born!</div><div class="l">O <b class="c">C</b>night di<b class="c">G</b>vine, O <b class="c">F</b>night, <b class="c">C</b>O night di<b class="c">G7</b>vine! <b class="c">C</b></div></div>
 <div class="st has-n"><span class="vn">2</span><div class="l"><b class="c">C</b>Led by the light of <b class="c">F</b>faith serenely <b class="c">C</b>beaming,</div><div class="l">with glowing hearts by his <b class="c">G7</b>cradle we <b class="c">C</b>stand.</div><div class="l"><b class="c">C</b>So led by light of a <b class="c">F</b>star sweetly <b class="c">C</b>gleaming,</div><div class="l">here came the wise men from <b class="c">G7</b>Orient <b class="c">C</b>land.</div><div class="l">The <b class="c">G</b>King of kings lay thus in lowly <b class="c">C</b>manger,</div><div class="l">in <b class="c">G</b>all our trials born to be our <b class="c">C</b>friend.</div><div class="l"><b class="c">Am</b>He knows our <b class="c">Em</b>need, to our <b class="c">Dm</b>weakness is no <b class="c">Am</b>stranger;</div><div class="l">be<b class="c">C</b>hold your <b class="c">G</b>King, be<b class="c">F</b>fore him <b class="c">C</b>lowly <b class="c">G</b>bend!</div><div class="l">Be<b class="c">C</b>hold your <b class="c">G</b>King, be<b class="c">F</b>fore him <b class="c">C</b>lowly <b class="c">G7</b>bend! <b class="c">C</b></div></div>
@@ -507,6 +513,45 @@ body { padding-bottom: 4.5rem }
   function applyChords(on) { body.classList.toggle("show-chords", on); tChords.setAttribute("aria-pressed", on ? "true" : "false"); }
   applyChords(get("fl-chords") === "1");
   tChords.addEventListener("click", function () { var on = !body.classList.contains("show-chords"); applyChords(on); set("fl-chords", on ? "1" : "0"); });
+
+  // Transponieren pro Lied: Akkorde in Halbtonschritten verschieben, Einstellung bleibt gespeichert.
+  var SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],
+      FLAT  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"],
+      MIXED = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"],
+      PC = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 },
+      FLATKEYS = ["F","Bb","Eb","Ab","Db","Gb","Dm","Gm","Cm","Fm","Bbm","Ebm"];
+  function pc(n) { return (PC[n[0]] + (n[1] === "#" ? 1 : n[1] === "b" ? -1 : 0) + 12) % 12; }
+  function shiftNote(n, d, names) { return names[(pc(n) + d + 120) % 12]; }
+  function transposeSong(sec, d) {
+    var tp = sec.querySelector(".tp"); if (!tp) return;
+    var key = tp.getAttribute("data-key"), names = MIXED, newKey = "";
+    if (key) {
+      // Vorzeichen nach der neuen Tonart: F, Bb, Eb … mit b, sonst mit #
+      var m = key.match(/^([A-G][#b]?)(.*)$/);
+      names = FLATKEYS.indexOf(shiftNote(m[1], d, FLAT) + m[2]) >= 0 ? FLAT : SHARP;
+      newKey = (d === 0 ? m[1] : shiftNote(m[1], d, names)) + m[2];
+    }
+    sec.querySelectorAll(".c, .chip").forEach(function (el) {
+      if (!el.hasAttribute("data-o")) el.setAttribute("data-o", el.textContent);
+      var o = el.getAttribute("data-o");
+      el.textContent = d === 0 ? o : o.replace(/[A-G][#b]?/g, function (n) { return shiftNote(n, d, names); });
+    });
+    if (newKey) tp.querySelector(".tpk").textContent = newKey;
+    tp.querySelector(".tpo").textContent = d === 0 ? "" : "(" + (d > 0 ? "+" : "−") + Math.abs(d) + ")";
+    tp.querySelector(".tpr").hidden = d === 0;
+    sec.setAttribute("data-tp", d);
+  }
+  document.querySelectorAll(".song").forEach(function (sec) {
+    var d = parseInt(get("fl-tp-" + sec.id), 10) || 0;
+    if (d) transposeSong(sec, d);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".tpb"); if (!b) return;
+    var sec = b.closest(".song"), cur = parseInt(sec.getAttribute("data-tp"), 10) || 0,
+        step = parseInt(b.getAttribute("data-d"), 10), d = step === 0 ? 0 : cur + step;
+    if (d > 11) d -= 12; if (d < -11) d += 12;
+    transposeSong(sec, d); set("fl-tp-" + sec.id, d);
+  });
 
   var size = parseFloat(get("fl-size")) || 1.15;
   function applySize() { root.style.setProperty("--lyric-size", size.toFixed(2) + "rem"); }

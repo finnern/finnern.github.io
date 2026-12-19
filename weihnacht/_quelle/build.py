@@ -170,8 +170,13 @@ def chips(meta, protected):
         else:
             credit.append(p)
     t = "".join(f'<span class="tag {k}">{E(v)}</span>' for k, v in tags)
-    if key:
-        t += f'<span class="tag key chords-only">{E(key)}</span>'
+    # Tonart mit Transponier-Knöpfen (nur sichtbar, wenn Akkorde eingeblendet sind)
+    k = key[3:].strip() if key else ""
+    t += (f'<span class="tp" data-key="{E(k)}">'
+          '<button class="tpb" type="button" data-d="-1" aria-label="Transpose down a semitone">−</button>'
+          f'<span class="tag key">Key <b class="tpk">{E(k) or "–"}</b><span class="tpo"></span></span>'
+          '<button class="tpb" type="button" data-d="1" aria-label="Transpose up a semitone">+</button>'
+          '<button class="tpb tpr" type="button" data-d="0" aria-label="Back to original key" hidden>↺</button></span>')
     return " · ".join(E(c) for c in credit), t
 
 

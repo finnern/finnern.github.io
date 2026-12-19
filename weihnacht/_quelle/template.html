@@ -143,6 +143,12 @@ body.show-chords .crow { display: flex }
 .chords-only { display: none }
 body.show-chords .chords-only { display: revert }
 body.show-chords .tag.chords-only { display: inline-block }
+.tp { display: none; align-items: center; gap: .25rem }
+body.show-chords .tp { display: inline-flex }
+.tp .tag.key { color: var(--accent); border-color: var(--accent) }
+.tpo { font-weight: 600; margin-left: .25em }
+.tpb { font: inherit; font-weight: 800; font-size: .85rem; line-height: 1; min-width: 1.9rem; min-height: 1.9rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; cursor: pointer }
+.tpb[hidden] { display: none }
 .progs { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem }
 body.show-chords .progs { display: grid; gap: .45rem }
 .plabel { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
@@ -271,6 +277,45 @@ body { padding-bottom: 4.5rem }
   function applyChords(on) { body.classList.toggle("show-chords", on); tChords.setAttribute("aria-pressed", on ? "true" : "false"); }
   applyChords(get("fl-chords") === "1");
   tChords.addEventListener("click", function () { var on = !body.classList.contains("show-chords"); applyChords(on); set("fl-chords", on ? "1" : "0"); });
+
+  // Transponieren pro Lied: Akkorde in Halbtonschritten verschieben, Einstellung bleibt gespeichert.
+  var SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],
+      FLAT  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"],
+      MIXED = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"],
+      PC = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 },
+      FLATKEYS = ["F","Bb","Eb","Ab","Db","Gb","Dm","Gm","Cm","Fm","Bbm","Ebm"];
+  function pc(n) { return (PC[n[0]] + (n[1] === "#" ? 1 : n[1] === "b" ? -1 : 0) + 12) % 12; }
+  function shiftNote(n, d, names) { return names[(pc(n) + d + 120) % 12]; }
+  function transposeSong(sec, d) {
+    var tp = sec.querySelector(".tp"); if (!tp) return;
+    var key = tp.getAttribute("data-key"), names = MIXED, newKey = "";
+    if (key) {
+      // Vorzeichen nach der neuen Tonart: F, Bb, Eb … mit b, sonst mit #
+      var m = key.match(/^([A-G][#b]?)(.*)$/);
+      names = FLATKEYS.indexOf(shiftNote(m[1], d, FLAT) + m[2]) >= 0 ? FLAT : SHARP;
+      newKey = (d === 0 ? m[1] : shiftNote(m[1], d, names)) + m[2];
+    }
+    sec.querySelectorAll(".c, .chip").forEach(function (el) {
+      if (!el.hasAttribute("data-o")) el.setAttribute("data-o", el.textContent);
+      var o = el.getAttribute("data-o");
+      el.textContent = d === 0 ? o : o.replace(/[A-G][#b]?/g, function (n) { return shiftNote(n, d, names); });
+    });
+    if (newKey) tp.querySelector(".tpk").textContent = newKey;
+    tp.querySelector(".tpo").textContent = d === 0 ? "" : "(" + (d > 0 ? "+" : "−") + Math.abs(d) + ")";
+    tp.querySelector(".tpr").hidden = d === 0;
+    sec.setAttribute("data-tp", d);
+  }
+  document.querySelectorAll(".song").forEach(function (sec) {
+    var d = parseInt(get("fl-tp-" + sec.id), 10) || 0;
+    if (d) transposeSong(sec, d);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".tpb"); if (!b) return;
+    var sec = b.closest(".song"), cur = parseInt(sec.getAttribute("data-tp"), 10) || 0,
+        step = parseInt(b.getAttribute("data-d"), 10), d = step === 0 ? 0 : cur + step;
+    if (d > 11) d -= 12; if (d < -11) d += 12;
+    transposeSong(sec, d); set("fl-tp-" + sec.id, d);
+  });
 
   var size = parseFloat(get("fl-size")) || 1.15;
   function applySize() { root.style.setProperty("--lyric-size", size.toFixed(2) + "rem"); }
