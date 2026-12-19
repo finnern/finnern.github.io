@@ -28,6 +28,7 @@ SETLIST = [
     ("i-saw-three-ships", None),
     ("come-thou-fount", None),
     ("o-holy-night", None),
+    ("angels-we-have-heard-on-high", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
