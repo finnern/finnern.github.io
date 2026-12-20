@@ -12,12 +12,12 @@ and the mountains [D]in re[G]ply
 echoing their [D]joyous [G]strains.
 
 Refrain:
-[G]Glo - - - [Em]- - - [Am]- - - [D]- - -
-[G]- - - [C]- - - [D]- - ri[G]a,
-[C]in ex[G]cel[D]sis [G]Deo!
-[G]Glo - - - [Em]- - - [Am]- - - [D]- - -
-[G]- - - [C]- - - [D]- - ri[G]a,
-[C]in ex[G]cel[D]sis [G]Deo!
+[G]Glo - [Em]- - - [Am]- [D]- - -
+[G]- [C]- - - [D]- ria,
+[G]in ex[C]celsis [D]De - - [G]o!
+[G]Glo - [Em]- - - [Am]- [D]- - -
+[G]- [C]- - - [D]- ria,
+[G]in ex[C]celsis [D]De - - [G]o!
 
 2.
 [G]Shepherds, why this [D]jubi[G]lee?
