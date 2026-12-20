@@ -90,6 +90,21 @@ h1 { font-family: var(--f-lyric); font-weight: 800; font-size: clamp(2.2rem, 9vw
 .toc .tt { font-family: var(--f-lyric); font-size: 1.12rem; font-weight: 600; min-width: 0 }
 .toc .slot .tt { font-family: var(--f-ui); font-style: italic; font-weight: 500; color: var(--muted); font-size: .95rem }
 .toc .tnote { margin-left: auto; font-size: .8rem; color: var(--muted); white-space: nowrap }
+.tochead { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap }
+.tochead .btn { margin-left: auto; font-size: .8rem; min-height: 1.9rem; padding: .2rem .7rem }
+.mybar { display: none; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .2rem 0 .6rem; font-size: .9rem; color: var(--muted) }
+.mybar .btn { font-size: .8rem; min-height: 1.9rem; padding: .2rem .7rem }
+.mybar .msg { flex-basis: 100%; }
+.editing .mybar { display: flex }
+.toc li .ed { display: none }
+.editing .toc li { display: flex; align-items: center; gap: .3rem }
+.editing .toc li a { flex: 1; pointer-events: none }
+.editing .toc li .ed { display: inline-flex; gap: .25rem }
+.toc li .ed button { font: inherit; font-weight: 700; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; min-width: 2.2rem; min-height: 2.2rem; cursor: pointer }
+.toc li .ed input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent) }
+.toc li.off .tt { text-decoration: line-through; color: var(--muted) }
+body:not(.editing) .toc li.off, .song.off { display: none }
+.mynote { font-size: .85rem; color: var(--muted); margin: .2rem 0 .5rem }
 
 /* Lieder */
 .song { padding-block: 1.6rem .6rem; border-top: 2px solid var(--ink); margin-top: 1.6rem; scroll-margin-top: calc(var(--barh, 3.4rem) + env(safe-area-inset-top, 0px) + .6rem); display: grid; gap: .9rem }
@@ -219,28 +234,35 @@ body { padding-bottom: 4.5rem }
   </section>
 
   <section class="toc" id="ablauf" aria-labelledby="toch">
-    <h2 id="toch">Songs</h2>
-    <ol>
-<li><a href="#we-wish-you-a-merry-christmas"><span class="tn">1</span><span class="tt">We Wish You a Merry Christmas</span></a></li>
-<li><a href="#o-come-all-ye-faithful"><span class="tn">2</span><span class="tt">O Come, All Ye Faithful / Herbei, o ihr Gläubigen</span></a></li>
-<li><a href="#schneefloeckchen"><span class="tn">3</span><span class="tt">Schneeflöckchen, Weißröckchen / Little Snowflake</span></a></li>
-<li><a href="#we-three-kings"><span class="tn">4</span><span class="tt">We Three Kings of Orient Are</span></a></li>
-<li><a href="#weihnacht-will-es-wieder-werden"><span class="tn">5</span><span class="tt">Weihnacht will es wieder werden / Christmas Wants to Come and Find Us</span></a></li>
-<li><a href="#stille-nacht"><span class="tn">6</span><span class="tt">Stille Nacht / Silent Night</span></a></li>
-<li><a href="#fum-fum-fum"><span class="tn">7</span><span class="tt">Fum, Fum, Fum</span></a></li>
-<li><a href="#o-come-o-come-emmanuel"><span class="tn">8</span><span class="tt">O Come, O Come, Emmanuel</span></a></li>
-<li><a href="#lo-how-a-rose"><span class="tn">9</span><span class="tt">Es ist ein Ros entsprungen / Lo, How a Rose E&#x27;er Blooming</span></a></li>
-<li><a href="#maria-durch-ein-dornwald-ging"><span class="tn">10</span><span class="tt">Maria durch ein Dornwald ging</span></a></li>
-<li><a href="#kommet-ihr-hirten"><span class="tn">11</span><span class="tt">Kommet, ihr Hirten / Come, All You Shepherds</span></a></li>
-<li><a href="#transeamus"><span class="tn">12</span><span class="tt">Transeamus usque Bethlehem</span></a></li>
-<li><a href="#gaudete"><span class="tn">13</span><span class="tt">Gaudete</span></a></li>
-<li><a href="#oh-tannenbaum"><span class="tn">14</span><span class="tt">O Tannenbaum / O Christmas Tree</span></a></li>
-<li><a href="#jingle-bells"><span class="tn">15</span><span class="tt">Jingle Bells</span></a></li>
-<li><a href="#god-rest-ye-merry-gentlemen"><span class="tn">16</span><span class="tt">God Rest Ye Merry, Gentlemen</span></a></li>
-<li><a href="#i-saw-three-ships"><span class="tn">17</span><span class="tt">I Saw Three Ships</span></a></li>
-<li><a href="#come-thou-fount"><span class="tn">18</span><span class="tt">Come, Thou Fount of Every Blessing</span></a></li>
-<li><a href="#o-holy-night"><span class="tn">19</span><span class="tt">O Holy Night</span></a></li>
-<li><a href="#angels-we-have-heard-on-high"><span class="tn">20</span><span class="tt">Angels We Have Heard on High</span></a></li>
+    <div class="tochead"><h2 id="toch">Songs</h2><button class="btn" id="tMine" type="button" aria-pressed="false">Make it yours</button></div>
+    <p class="mynote" id="myNote" hidden>Your own selection · <a href="#" id="myAll">show all songs</a></p>
+    <div class="mybar" id="myBar">
+      <span class="msg">Untick the songs you don't want, move the others with ↑ ↓. It's saved on this device.</span>
+      <button class="btn" id="myShare" type="button">Share my list</button>
+      <button class="btn" id="myReset" type="button">Reset</button>
+      <button class="btn" id="myDone" type="button">Done</button>
+    </div>
+    <ol id="tocList">
+<li data-slug="we-wish-you-a-merry-christmas"><a href="#we-wish-you-a-merry-christmas"><span class="tn">1</span><span class="tt">We Wish You a Merry Christmas</span></a></li>
+<li data-slug="o-come-all-ye-faithful"><a href="#o-come-all-ye-faithful"><span class="tn">2</span><span class="tt">O Come, All Ye Faithful / Herbei, o ihr Gläubigen</span></a></li>
+<li data-slug="schneefloeckchen"><a href="#schneefloeckchen"><span class="tn">3</span><span class="tt">Schneeflöckchen, Weißröckchen / Little Snowflake</span></a></li>
+<li data-slug="we-three-kings"><a href="#we-three-kings"><span class="tn">4</span><span class="tt">We Three Kings of Orient Are</span></a></li>
+<li data-slug="weihnacht-will-es-wieder-werden"><a href="#weihnacht-will-es-wieder-werden"><span class="tn">5</span><span class="tt">Weihnacht will es wieder werden / Christmas Wants to Come and Find Us</span></a></li>
+<li data-slug="stille-nacht"><a href="#stille-nacht"><span class="tn">6</span><span class="tt">Stille Nacht / Silent Night</span></a></li>
+<li data-slug="fum-fum-fum"><a href="#fum-fum-fum"><span class="tn">7</span><span class="tt">Fum, Fum, Fum</span></a></li>
+<li data-slug="o-come-o-come-emmanuel"><a href="#o-come-o-come-emmanuel"><span class="tn">8</span><span class="tt">O Come, O Come, Emmanuel</span></a></li>
+<li data-slug="lo-how-a-rose"><a href="#lo-how-a-rose"><span class="tn">9</span><span class="tt">Es ist ein Ros entsprungen / Lo, How a Rose E&#x27;er Blooming</span></a></li>
+<li data-slug="maria-durch-ein-dornwald-ging"><a href="#maria-durch-ein-dornwald-ging"><span class="tn">10</span><span class="tt">Maria durch ein Dornwald ging</span></a></li>
+<li data-slug="kommet-ihr-hirten"><a href="#kommet-ihr-hirten"><span class="tn">11</span><span class="tt">Kommet, ihr Hirten / Come, All You Shepherds</span></a></li>
+<li data-slug="transeamus"><a href="#transeamus"><span class="tn">12</span><span class="tt">Transeamus usque Bethlehem</span></a></li>
+<li data-slug="gaudete"><a href="#gaudete"><span class="tn">13</span><span class="tt">Gaudete</span></a></li>
+<li data-slug="oh-tannenbaum"><a href="#oh-tannenbaum"><span class="tn">14</span><span class="tt">O Tannenbaum / O Christmas Tree</span></a></li>
+<li data-slug="jingle-bells"><a href="#jingle-bells"><span class="tn">15</span><span class="tt">Jingle Bells</span></a></li>
+<li data-slug="god-rest-ye-merry-gentlemen"><a href="#god-rest-ye-merry-gentlemen"><span class="tn">16</span><span class="tt">God Rest Ye Merry, Gentlemen</span></a></li>
+<li data-slug="i-saw-three-ships"><a href="#i-saw-three-ships"><span class="tn">17</span><span class="tt">I Saw Three Ships</span></a></li>
+<li data-slug="come-thou-fount"><a href="#come-thou-fount"><span class="tn">18</span><span class="tt">Come, Thou Fount of Every Blessing</span></a></li>
+<li data-slug="o-holy-night"><a href="#o-holy-night"><span class="tn">19</span><span class="tt">O Holy Night</span></a></li>
+<li data-slug="angels-we-have-heard-on-high"><a href="#angels-we-have-heard-on-high"><span class="tn">20</span><span class="tt">Angels We Have Heard on High</span></a></li>
     </ol>
   </section>
 
@@ -613,6 +635,60 @@ body { padding-bottom: 4.5rem }
   window.addEventListener("touchstart", function (e) { if (!(e.target instanceof Node && scroller.contains(e.target))) held = true; }, { passive: true });
   window.addEventListener("touchend", function () { held = false; last = 0; }, { passive: true });
   window.addEventListener("touchcancel", function () { held = false; last = 0; }, { passive: true });
+})();
+/* Make it yours: pick and order songs; saved in localStorage, shareable as ?songs=a,b,c */
+(function () {
+  var list = document.getElementById("tocList"), body = document.body;
+  var items = [].slice.call(list.querySelectorAll("li[data-slug]"));
+  if (!items.length) return;
+  var all = items.map(function (li) { return li.dataset.slug });
+  var parent = document.getElementById(all[0]).parentNode, more = document.querySelector("section.more");
+  function load() {
+    var q = new URLSearchParams(location.search).get("songs");
+    if (q !== null) { var o = q.split(",").filter(function (s) { return all.indexOf(s) >= 0 }); return { order: o.concat(all.filter(function (s) { return o.indexOf(s) < 0 })), hide: all.filter(function (s) { return o.indexOf(s) < 0 }), shared: true } }
+    try { var v = JSON.parse(localStorage.getItem("fl-mybook")); if (v && v.order) { v.order = v.order.filter(function (s) { return all.indexOf(s) >= 0 }).concat(all.filter(function (s) { return v.order.indexOf(s) < 0 })); return v } } catch (e) {}
+    return { order: all.slice(), hide: [] };
+  }
+  var st = load();
+  function save() { try { localStorage.setItem("fl-mybook", JSON.stringify({ order: st.order, hide: st.hide })) } catch (e) {} }
+  if (st.shared) save();
+  items.forEach(function (li) {
+    var slug = li.dataset.slug, ed = document.createElement("span");
+    ed.className = "ed";
+    ed.innerHTML = '<button type="button" data-m="-1" aria-label="Move up">↑</button><button type="button" data-m="1" aria-label="Move down">↓</button>';
+    var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "ed"; cb.setAttribute("aria-label", "Keep " + li.querySelector(".tt").textContent);
+    li.insertBefore(cb, li.firstChild); li.appendChild(ed);
+    cb.addEventListener("change", function () { var i = st.hide.indexOf(slug); if (cb.checked && i >= 0) st.hide.splice(i, 1); if (!cb.checked && i < 0) st.hide.push(slug); save(); apply() });
+    ed.addEventListener("click", function (e) { var d = +(e.target.dataset && e.target.dataset.m); if (!d) return; var i = st.order.indexOf(slug), j = i + d; if (j < 0 || j >= st.order.length) return; st.order[i] = st.order[j]; st.order[j] = slug; save(); apply(); e.target.focus() });
+  });
+  function apply() {
+    var n = 0, custom = st.hide.length > 0 || st.order.join() !== all.join();
+    st.order.forEach(function (slug) {
+      var li = list.querySelector('li[data-slug="' + slug + '"]'), sec = document.getElementById(slug), off = st.hide.indexOf(slug) >= 0;
+      list.appendChild(li); parent.insertBefore(sec, more);
+      li.classList.toggle("off", off); sec.classList.toggle("off", off);
+      li.querySelector("input").checked = !off;
+      if (!off) n++;
+      li.querySelector(".tn").textContent = off ? "–" : n;
+      var nr = sec.querySelector(".nr"); if (nr) nr.textContent = off ? "" : n;
+    });
+    document.getElementById("myNote").hidden = !custom || body.classList.contains("editing");
+  }
+  apply();
+  var tMine = document.getElementById("tMine");
+  function editing(on) { body.classList.toggle("editing", on); tMine.setAttribute("aria-pressed", on); apply() }
+  tMine.addEventListener("click", function () { editing(!body.classList.contains("editing")) });
+  document.getElementById("myDone").addEventListener("click", function () { editing(false) });
+  document.getElementById("myReset").addEventListener("click", function () { st = { order: all.slice(), hide: [] }; save(); history.replaceState(null, "", location.pathname + location.hash); apply() });
+  document.getElementById("myAll").addEventListener("click", function (e) { e.preventDefault(); document.getElementById("myReset").click() });
+  document.getElementById("myShare").addEventListener("click", function () {
+    var keep = st.order.filter(function (s) { return st.hide.indexOf(s) < 0 });
+    var url = location.origin + location.pathname + "?songs=" + keep.join(",");
+    var b = this;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}) }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { b.textContent = "Link copied ✓"; setTimeout(function () { b.textContent = "Share my list" }, 2000) }) }
+    else { document.querySelector("#myBar .msg").textContent = url }
+  });
 })();
 </script>
 </body>

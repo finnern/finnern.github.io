@@ -230,7 +230,7 @@ for slug, note in SETLIST:
     s = songs[slug]
     _, tags = chips(s["meta"], s["protected"])
     extra = f'<span class="tnote">{E(note)}</span>' if note else ""
-    toc.append(f'<li><a href="#{slug}"><span class="tn">{n}</span><span class="tt">{E(s["title"])}</span>{extra}</a></li>')
+    toc.append(f'<li data-slug="{slug}"><a href="#{slug}"><span class="tn">{n}</span><span class="tt">{E(s["title"])}</span>{extra}</a></li>')
     sections.append(render_song(s, n))
 for slug in OPTIONAL:
     s = songs[slug]
