@@ -6,23 +6,23 @@ Hinweis: Chords are a first draft, please check by playing.
 
 ```
 1.
-[Am]Maria durch ein [G]Dornwald [Am]ging,
-[C]Ky[G]ri[Am]e e[E]lei[Am]son.
-[Am]Maria durch ein [G]Dornwald [Am]ging,
-der [C]hat in [G]sieben [Am]Jahrn kein [Dm]Laub ge[E]tra[Am]gen.
-[C]Jesus und Ma[G]ri[Am]a.
+[Am]Maria durch ein Dornwald [G]ging,
+[Am]Kyrie [G]elei[C]son.
+Maria durch ein [G]Dornwald ging,
+der [Am]hat in sieben Jahrn kein [G]Laub getragen.
+[Am]Jesus und Ma[G]ri[Am]a.
 
 2.
-[Am]Was trug Maria [G]unter ihrem [Am]Herzen?
-[C]Ky[G]ri[Am]e e[E]lei[Am]son.
-[Am]Ein kleines Kindlein [G]ohne [Am]Schmerzen,
-das [C]trug Ma[G]ria [Am]unter [Dm]ihrem [E]Her[Am]zen.
-[C]Jesus und Ma[G]ri[Am]a.
+[Am]Was trug Maria unter ihrem [G]Herzen?
+[Am]Kyrie [G]elei[C]son.
+Ein kleines Kindlein [G]ohne Schmerzen,
+das [Am]trug Maria unter ihrem [G]Herzen.
+[Am]Jesus und Ma[G]ri[Am]a.
 
 3.
-[Am]Da haben die Dornen [G]Rosen ge[Am]tragen,
-[C]Ky[G]ri[Am]e e[E]lei[Am]son.
-[Am]Als das Kindlein durch den [G]Wald ge[Am]tragen,
-da [C]haben die [G]Dornen [Am]Ro[Dm]sen ge[E]tra[Am]gen.
-[C]Jesus und Ma[G]ri[Am]a.
+[Am]Da haben die Dornen Rosen ge[G]tragen,
+[Am]Kyrie [G]elei[C]son.
+Als das Kindlein durch den [G]Wald getragen,
+da [Am]haben die Dornen [G]Rosen getragen.
+[Am]Jesus und Ma[G]ri[Am]a.
 ```
