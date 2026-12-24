@@ -29,6 +29,7 @@ SETLIST = [
     ("come-thou-fount", None),
     ("o-holy-night", None),
     ("angels-we-have-heard-on-high", None),
+    ("alle-jahre-wieder", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
