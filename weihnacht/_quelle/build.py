@@ -10,6 +10,7 @@ EVENT = "Weihnachtslieder & Christmas Songs zum Mitsingen und Mitspielen"
 
 SETLIST = [
     ("we-wish-you-a-merry-christmas", None),
+    ("alle-jahre-wieder", None),
     ("o-come-all-ye-faithful", None),
     ("schneefloeckchen", None),
     ("we-three-kings", None),
@@ -29,7 +30,6 @@ SETLIST = [
     ("come-thou-fount", None),
     ("o-holy-night", None),
     ("angels-we-have-heard-on-high", None),
-    ("alle-jahre-wieder", None),
 ]
 OPTIONAL = []
 # Geschützte Lieder: nur Verweis auf Text & Akkorde bei Ultimate Guitar
